@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, isNotNull, sql } from 'drizzle-orm';
 import { addDays, todayIso, type IsoDate } from '$lib/shared/dates';
 import { db } from '../db';
 import { stepEntries, teams, users } from '../db/schema';
@@ -34,23 +34,38 @@ const userTotal = sql<number>`coalesce(${totalStepsPerUser.total}, 0)`;
 export function rankTeams(): TeamStanding[] {
 	const teamTotal = sql<number>`coalesce(sum(${totalStepsPerUser.total}), 0)`;
 	const rows = db
-		.select({ id: teams.id, name: teams.name, memberCount: sql<number>`count(${users.id})`, totalSteps: teamTotal })
+		.select({
+			id: teams.id,
+			name: teams.name,
+			memberCount: sql<number>`count(${users.id})`,
+			totalSteps: teamTotal
+		})
 		.from(teams)
 		.leftJoin(users, eq(users.teamId, teams.id))
 		.leftJoin(totalStepsPerUser, eq(totalStepsPerUser.userId, users.id))
 		.groupBy(teams.id)
 		.orderBy(desc(teamTotal), asc(teams.name))
 		.all();
-	return rows.map((row) => ({ ...row, averagePerMember: average(row.totalSteps, row.memberCount) }));
+	return rows.map((row) => ({
+		...row,
+		averagePerMember: average(row.totalSteps, row.memberCount)
+	}));
 }
 
+/** Participants (members of a team) ranked by their total steps. */
 export function rankParticipants(teamId?: number): ParticipantStanding[] {
 	return db
-		.select({ id: users.id, name: users.name, teamId: users.teamId, teamName: teams.name, totalSteps: userTotal })
+		.select({
+			id: users.id,
+			name: users.name,
+			teamId: users.teamId,
+			teamName: teams.name,
+			totalSteps: userTotal
+		})
 		.from(users)
 		.leftJoin(teams, eq(users.teamId, teams.id))
 		.leftJoin(totalStepsPerUser, eq(totalStepsPerUser.userId, users.id))
-		.where(teamId === undefined ? undefined : eq(users.teamId, teamId))
+		.where(teamId === undefined ? isNotNull(users.teamId) : eq(users.teamId, teamId))
 		.orderBy(desc(userTotal), asc(users.name))
 		.all();
 }

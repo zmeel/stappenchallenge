@@ -19,7 +19,7 @@ npm run dev          # ontwikkelserver op http://localhost:5173
 npm run check        # svelte-check + TypeScript
 npm run lint         # ESLint + Prettier
 npm test             # Vitest unit-tests
-npm run test:e2e     # Playwright end-to-end
+npm run test:e2e     # Playwright end-to-end (eigen Chromium: CHROMIUM_PATH=/pad/naar/chromium)
 npm run db:generate  # nieuwe migratie na wijziging in schema.ts
 npm run build        # productiebuild in build/
 ```
@@ -46,6 +46,7 @@ src/
 
 1. **Functies zijn maximaal 20 regels.** Wordt het langer, splits dan in goed
    benoemde hulpfuncties. Dit geldt ook voor `<script>`-blokken in Svelte.
+   ESLint (`max-lines-per-function`) controleert dit automatisch.
 2. **Leesbaarheid boven slimheid.** Beschrijvende namen
    (`findTeamWithFreeSpot`, niet `getT`). Geen geneste ternaries.
 3. **Businesslogica hoort in `src/lib/server/services/`**, niet in routes of
@@ -56,7 +57,7 @@ src/
 6. **Datums zijn strings `YYYY-MM-DD`** in tijdzone Europe/Amsterdam; gebruik de
    helpers in `src/lib/shared/dates.ts`, nooit losse `new Date()`-rekenkunde.
 7. **UI-teksten in het Nederlands**; code, namen en commentaar in het Engels.
-8. Commentaar legt uit *waarom*, niet *wat*.
+8. Commentaar legt uit _waarom_, niet _wat_.
 9. Nieuwe businesslogica krijgt een Vitest-test.
 
 ## Design

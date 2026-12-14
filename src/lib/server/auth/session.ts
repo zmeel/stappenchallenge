@@ -14,7 +14,9 @@ export type SessionUser = Omit<User, 'passwordHash'>;
 export function createSession(userId: number): { token: string; expiresAt: Date } {
 	const token = randomBytes(32).toString('base64url');
 	const expiresAt = new Date(Date.now() + SESSION_LIFETIME_MS);
-	db.insert(sessions).values({ id: hashToken(token), userId, expiresAt }).run();
+	db.insert(sessions)
+		.values({ id: hashToken(token), userId, expiresAt })
+		.run();
 	return { token, expiresAt };
 }
 
@@ -31,7 +33,9 @@ export function validateSession(token: string): { user: SessionUser; expiresAt: 
 }
 
 export function invalidateSession(token: string): void {
-	db.delete(sessions).where(eq(sessions.id, hashToken(token))).run();
+	db.delete(sessions)
+		.where(eq(sessions.id, hashToken(token)))
+		.run();
 }
 
 export function invalidateAllSessionsOf(userId: number): void {

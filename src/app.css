@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/* Design tokens: use these instead of raw colours. */
+@theme {
+	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+	--color-brand-50: #ecfdf5;
+	--color-brand-100: #d1fae5;
+	--color-brand-200: #a7f3d0;
+	--color-brand-500: #10a37f;
+	--color-brand-600: #0b8a68;
+	--color-brand-700: #0a6e52;
+	--color-brand-800: #0b5843;
+	--color-brand-900: #0a3d30;
+
+	--color-surface: #ffffff;
+	--color-canvas: #f6f7f5;
+
+	--color-gold: #d99a06;
+	--color-silver: #8c99a6;
+	--color-bronze: #b8692e;
+}
+
+@layer base {
+	html {
+		background: var(--color-canvas);
+		color: var(--color-stone-900);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-brand-500);
+		outline-offset: 2px;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+}
+
+/* Base button, reused by the button variants below. */
+@utility btn {
+	@apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+	.card {
+		@apply rounded-2xl border border-stone-200 bg-surface p-5 shadow-sm sm:p-6;
+	}
+
+	.btn-primary {
+		@apply btn bg-brand-700 text-white hover:bg-brand-800;
+	}
+
+	.btn-secondary {
+		@apply btn border border-stone-300 bg-white text-stone-800 hover:bg-stone-50;
+	}
+
+	.btn-danger {
+		@apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+	}
+
+	.btn-ghost {
+		@apply btn text-stone-700 hover:bg-stone-100;
+	}
+
+	.input {
+		@apply min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-base text-stone-900 placeholder:text-stone-400 focus:border-brand-600 focus:outline-none focus-visible:outline-none focus:ring-3 focus:ring-brand-100;
+	}
+
+	.label {
+		@apply mb-1.5 block text-sm font-medium text-stone-700;
+	}
+
+	.eyebrow {
+		@apply text-xs font-semibold tracking-wide text-stone-500 uppercase;
+	}
+
+	.numeric {
+		font-variant-numeric: tabular-nums;
+	}
+}

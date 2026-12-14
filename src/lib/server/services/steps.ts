@@ -1,4 +1,5 @@
 import { and, eq } from 'drizzle-orm';
+import { dayState, type DayState } from '$lib/shared/calendar';
 import { isIsoDate, todayIso, type IsoDate } from '$lib/shared/dates';
 import { MAX_STEPS_PER_DAY } from '$lib/shared/steps';
 import { db } from '../db';
@@ -32,13 +33,17 @@ export function saveSteps(userId: number, changes: StepChange[]): StepChangeResu
 	);
 }
 
+const LOCK_MESSAGES: Record<Exclude<DayState, 'editable'>, string> = {
+	outside: 'Buiten de challenge',
+	future: 'Deze dag is nog niet geweest',
+	locked: 'De invoer is gesloten'
+};
+
 /** Returns why a date can't be edited, or null when it can. */
 export function whyDateIsLocked(date: IsoDate, settings: Settings, today: IsoDate): string | null {
-	if (settings.entryLocked) return 'De invoer is gesloten';
 	if (!isIsoDate(date)) return 'Ongeldige datum';
-	if (date < settings.startDate || date > settings.endDate) return 'Buiten de challenge';
-	if (date > today) return 'Deze dag is nog niet geweest';
-	return null;
+	const state = dayState(date, settings, today);
+	return state === 'editable' ? null : LOCK_MESSAGES[state];
 }
 
 function validateChange(change: StepChange, settings: Settings, today: IsoDate): string | null {

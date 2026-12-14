@@ -5,11 +5,11 @@ registreren hun dagelijkse stappen; iedereen kan alle scores zien.
 
 ## 1. Rollen
 
-| Rol | Mag |
-|---|---|
-| **Bezoeker** | Inloggen, registreren (met uitnodigingscode). |
-| **Deelnemer** | Aansluiten bij een team (eenmalig), teamnaam wijzigen van het eigen team, eigen stappen invoeren, alle scores en teams bekijken. |
-| **Admin** | Alles wat een deelnemer mag, plus: instellingen beheren, teams aanmaken/verwijderen, deelnemers van team wisselen of uit een team halen, wachtwoorden resetten, admin-rechten toekennen/intrekken. |
+| Rol           | Mag                                                                                                                                                                                                |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Bezoeker**  | Inloggen, registreren (met uitnodigingscode).                                                                                                                                                      |
+| **Deelnemer** | Aansluiten bij een team (eenmalig), teamnaam wijzigen van het eigen team, eigen stappen invoeren, alle scores en teams bekijken.                                                                   |
+| **Admin**     | Alles wat een deelnemer mag, plus: instellingen beheren, teams aanmaken/verwijderen, deelnemers van team wisselen of uit een team halen, wachtwoorden resetten, admin-rechten toekennen/intrekken. |
 
 - De **eerste gebruiker** die zich registreert wordt automatisch admin en heeft
   geen uitnodigingscode nodig.
@@ -17,13 +17,13 @@ registreren hun dagelijkse stappen; iedereen kan alle scores zien.
 
 ## 2. Instellingen (alleen admin)
 
-| Instelling | Type | Standaard | Toelichting |
-|---|---|---|---|
-| Max. deelnemers per team | geheel getal 1–100 | 5 | Wordt verlaagd onder het huidige aantal leden? Bestaande leden blijven, nieuwe aanmeldingen worden geweigerd. |
-| Startdatum challenge | datum | vandaag | Eerste dag waarop stappen kunnen worden ingevoerd. |
-| Einddatum challenge | datum | vandaag + 27 dagen | Moet ≥ startdatum zijn. |
-| Uitnodigingscode | tekst 4–40 tekens | willekeurig gegenereerd | Vereist bij registratie (hoofdletterongevoelig). |
-| Invoer vergrendeld | ja/nee | nee | Na afloop: niemand kan nog stappen wijzigen. |
+| Instelling               | Type               | Standaard               | Toelichting                                                                                                   |
+| ------------------------ | ------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Max. deelnemers per team | geheel getal 1–100 | 5                       | Wordt verlaagd onder het huidige aantal leden? Bestaande leden blijven, nieuwe aanmeldingen worden geweigerd. |
+| Startdatum challenge     | datum              | vandaag                 | Eerste dag waarop stappen kunnen worden ingevoerd.                                                            |
+| Einddatum challenge      | datum              | vandaag + 27 dagen      | Moet ≥ startdatum zijn.                                                                                       |
+| Uitnodigingscode         | tekst 4–40 tekens  | willekeurig gegenereerd | Vereist bij registratie (hoofdletterongevoelig).                                                              |
+| Invoer vergrendeld       | ja/nee             | nee                     | Na afloop: niemand kan nog stappen wijzigen.                                                                  |
 
 ## 3. Teams
 
@@ -42,6 +42,7 @@ Het invoerscherm is een Excel-achtig raster, omdat deelnemers vaak meerdere
 dagen achteraf invullen.
 
 ### Raster
+
 - **Desktop/tablet**: rijen = weken (ma t/m zo), kolommen = dagen, rechts een
   weektotaal. Onderaan het totaal over de hele challenge.
 - **Mobiel** (< 640 px): per week een verticale lijst met één invoerveld per dag.
@@ -50,6 +51,7 @@ dagen achteraf invullen.
 - Lege dagen in het verleden krijgen een subtiele markering ("nog invullen").
 
 ### Bediening
+
 - `Tab` / `Shift+Tab`: volgende/vorige dag.
 - `Enter` / `Shift+Enter`: zelfde dag volgende/vorige week (zoals Excel omlaag/omhoog).
 - Pijltjestoetsen: navigeren tussen cellen.
@@ -59,6 +61,7 @@ dagen achteraf invullen.
 - Een cel leegmaken verwijdert de invoer voor die dag.
 
 ### Opslaan
+
 - **Automatisch** bij het verlaten van een cel (blur) of na plakken.
 - Per cel een status: opslaan… / ✓ opgeslagen / ⚠ fout (met uitleg).
 - Validatie (client én server): geheel getal 0–100.000.
@@ -102,19 +105,19 @@ settings      id = 1, max_team_size, start_date, end_date, invite_code, entry_lo
 
 ## 9. Pagina's
 
-| Route | Wie | Inhoud |
-|---|---|---|
-| `/inloggen` | bezoeker | Inlogformulier |
-| `/registreren` | bezoeker | Registratieformulier |
-| `/` | ingelogd | Overzicht: eigen totaal, teampositie, snelkoppeling naar invoer |
-| `/stappen` | deelnemer | Stappenraster |
-| `/klassement` | ingelogd | Team- en individueel klassement |
-| `/teams/[id]` | ingelogd | Teampagina (+ naam wijzigen voor leden) |
-| `/team-kiezen` | deelnemer zonder team | Teamkeuze |
-| `/account` | ingelogd | Wachtwoord wijzigen, uitloggen |
-| `/admin` | admin | Instellingen |
-| `/admin/teams` | admin | Teams aanmaken/verwijderen |
-| `/admin/deelnemers` | admin | Deelnemers beheren |
+| Route               | Wie                   | Inhoud                                                          |
+| ------------------- | --------------------- | --------------------------------------------------------------- |
+| `/inloggen`         | bezoeker              | Inlogformulier                                                  |
+| `/registreren`      | bezoeker              | Registratieformulier                                            |
+| `/`                 | ingelogd              | Overzicht: eigen totaal, teampositie, snelkoppeling naar invoer |
+| `/stappen`          | deelnemer             | Stappenraster                                                   |
+| `/klassement`       | ingelogd              | Team- en individueel klassement                                 |
+| `/teams/[id]`       | ingelogd              | Teampagina (+ naam wijzigen voor leden)                         |
+| `/team-kiezen`      | deelnemer zonder team | Teamkeuze                                                       |
+| `/account`          | ingelogd              | Wachtwoord wijzigen, uitloggen                                  |
+| `/admin`            | admin                 | Instellingen                                                    |
+| `/admin/teams`      | admin                 | Teams aanmaken/verwijderen                                      |
+| `/admin/deelnemers` | admin                 | Deelnemers beheren                                              |
 
 ## 10. Buiten scope (voor nu)
 

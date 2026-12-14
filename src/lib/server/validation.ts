@@ -66,3 +66,8 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
 	}
 	return errors;
 }
+
+/** A single error in the same shape as fieldErrors(), e.g. errorFor('form', 'Mislukt'). */
+export function errorFor(field: string, message: string): Record<string, string> {
+	return { [field]: message };
+}

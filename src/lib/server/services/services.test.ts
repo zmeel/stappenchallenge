@@ -11,14 +11,24 @@ const today = todayIso();
 
 async function register(name: string) {
 	const inviteCode = getSettings().inviteCode;
-	const result = await registerUser({ name, email: `${name}@test.nl`, password: 'geheim123', inviteCode });
+	const result = await registerUser({
+		name,
+		email: `${name}@test.nl`,
+		password: 'geheim123',
+		inviteCode
+	});
 	if (!result.ok) throw new Error(result.error);
 	return result.value;
 }
 
 beforeEach(() => {
 	resetDatabase();
-	updateSettings({ ...getSettings(), startDate: addDays(today, -10), endDate: addDays(today, 10), maxTeamSize: 2 });
+	updateSettings({
+		...getSettings(),
+		startDate: addDays(today, -10),
+		endDate: addDays(today, 10),
+		maxTeamSize: 2
+	});
 });
 
 describe('users', () => {
@@ -27,7 +37,12 @@ describe('users', () => {
 		expect(first.isAdmin).toBe(true);
 		const second = await register('bram');
 		expect(second.isAdmin).toBe(false);
-		const rejected = await registerUser({ name: 'cor', email: 'cor@test.nl', password: 'geheim123', inviteCode: 'fout' });
+		const rejected = await registerUser({
+			name: 'cor',
+			email: 'cor@test.nl',
+			password: 'geheim123',
+			inviteCode: 'fout'
+		});
 		expect(rejected.ok).toBe(false);
 	});
 
@@ -103,7 +118,10 @@ describe('leaderboard', () => {
 		joinTeam(a.id, team1.id);
 		joinTeam(b.id, team1.id);
 		joinTeam(c.id, team2.id);
-		saveSteps(a.id, [{ date: today, steps: 3000 }, { date: addDays(today, -1), steps: 1000 }]);
+		saveSteps(a.id, [
+			{ date: today, steps: 3000 },
+			{ date: addDays(today, -1), steps: 1000 }
+		]);
 		saveSteps(b.id, [{ date: today, steps: 2000 }]);
 		saveSteps(c.id, [{ date: today, steps: 5000 }]);
 		const standings = rankTeams();

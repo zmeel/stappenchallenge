@@ -10,7 +10,12 @@ const TEAM_NAME_PREFIX = 'Team ';
 
 export function listTeamsWithMemberCount(): TeamWithMemberCount[] {
 	return db
-		.select({ id: teams.id, name: teams.name, createdAt: teams.createdAt, memberCount: count(users.id) })
+		.select({
+			id: teams.id,
+			name: teams.name,
+			createdAt: teams.createdAt,
+			memberCount: count(users.id)
+		})
 		.from(teams)
 		.leftJoin(users, eq(users.teamId, teams.id))
 		.groupBy(teams.id)
@@ -98,4 +103,18 @@ function highestTeamNumber(): number {
 function parseTeamNumber(name: string): number {
 	const match = name.match(/^Team (\d+)$/);
 	return match ? Number(match[1]) : 0;
+}
+
+export type TeamWithMembers = TeamWithMemberCount & { members: { id: number; name: string }[] };
+
+export function listTeamsWithMembers(): TeamWithMembers[] {
+	const members = db
+		.select({ id: users.id, name: users.name, teamId: users.teamId })
+		.from(users)
+		.orderBy(asc(users.name))
+		.all();
+	return listTeamsWithMemberCount().map((team) => ({
+		...team,
+		members: members.filter((member) => member.teamId === team.id)
+	}));
 }
