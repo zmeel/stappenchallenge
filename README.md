@@ -48,14 +48,14 @@ docker compose stop && cp -r data data-backup-$(date +%F) && docker compose star
 
 Stap draait achter een reverse proxy op **https://stap.zmeel.nl**:
 
-- Laat de proxy `https://stap.zmeel.nl` doorsturen naar `http://localhost:3000`
-  (of naar het IP-adres van de NAS, poort 3000).
+- Laat de proxy `https://stap.zmeel.nl` doorsturen naar `http://localhost:3333`.
 - `ORIGIN` in `docker-compose.yml` moet precies `https://stap.zmeel.nl` zijn.
   Open je Stap via een ander adres (bijvoorbeeld het IP-adres), dan werken
   inloggen en opslaan daar niet. Dat is bewust: zo blijft het inlogcookie veilig.
-- Draait de proxy op de NAS zelf (zoals de reverse proxy van Synology DSM), dan
-  kun je de poort afschermen met `'127.0.0.1:3000:3000'` in plaats van
-  `'3000:3000'`. Stap is dan alleen nog via HTTPS bereikbaar.
+- De poort staat als `'127.0.0.1:3333:3000'`: poort 3333 op de NAS, alleen
+  bereikbaar voor de reverse proxy op de NAS zelf. Binnen de container draait
+  Stap op poort 3000; dat getal laat je staan. Is 3333 bezet, verander dan
+  alleen het middelste getal.
 
 ## Ontwikkelen
 
