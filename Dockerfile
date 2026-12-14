@@ -18,8 +18,10 @@ COPY --from=build /app/build ./build
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/drizzle ./drizzle
 COPY --from=build /app/package.json ./
-RUN mkdir -p /data && chown node:node /data
-USER node
+COPY stap-entrypoint.sh /usr/local/bin/
+RUN chmod 755 /usr/local/bin/stap-entrypoint.sh
 VOLUME /data
 EXPOSE 3000
+# The entrypoint fixes /data permissions as root and then runs the app as "node".
+ENTRYPOINT ["stap-entrypoint.sh"]
 CMD ["node", "build"]

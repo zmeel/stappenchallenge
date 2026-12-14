@@ -57,6 +57,16 @@ Stap draait achter een reverse proxy op **https://stap.zmeel.nl**:
   Stap op poort 3000; dat getal laat je staan. Is 3333 bezet, verander dan
   alleen het middelste getal.
 
+### Problemen oplossen
+
+**`SqliteError: unable to open database file`**: de container mag niet schrijven in
+de map `data`. Normaal regelt de container dit zelf; lukt dat niet, voer dan in de
+projectmap uit:
+
+```bash
+sudo chown -R 1000:1000 data && docker compose up -d
+```
+
 ## Ontwikkelen
 
 ```bash
