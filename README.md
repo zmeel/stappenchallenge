@@ -11,8 +11,8 @@ stappen in via een Excel-achtig raster; iedereen ziet het klassement.
 Werkt op elke NAS met Docker / Container Manager (Synology, QNAP, Unraid, …).
 
 1. Kopieer deze map naar je NAS, bijvoorbeeld naar `/volume1/docker/stap`.
-2. Open `docker-compose.yml` en zet `ORIGIN` op het adres waarmee je Stap opent,
-   bijvoorbeeld `http://192.168.1.10:3000` of `https://stap.jouwdomein.nl`.
+2. Controleer `ORIGIN` in `docker-compose.yml`: dat moet het adres zijn waarmee je
+   Stap opent (nu `https://stap.zmeel.nl`, zie [Reverse proxy](#reverse-proxy-https)).
    Klopt dit adres niet, dan werken formulieren (inloggen, opslaan) niet.
 3. Start de container:
 
@@ -44,11 +44,18 @@ te stoppen en de map `data` te kopiëren:
 docker compose stop && cp -r data data-backup-$(date +%F) && docker compose start
 ```
 
-### Toegang van buitenaf
+### Reverse proxy (HTTPS)
 
-Wil je Stap ook buiten je thuisnetwerk gebruiken, zet er dan een reverse proxy met
-HTTPS voor (bijvoorbeeld de ingebouwde reverse proxy van Synology DSM) en zet
-`ORIGIN` op het `https://`-adres.
+Stap draait achter een reverse proxy op **https://stap.zmeel.nl**:
+
+- Laat de proxy `https://stap.zmeel.nl` doorsturen naar `http://localhost:3000`
+  (of naar het IP-adres van de NAS, poort 3000).
+- `ORIGIN` in `docker-compose.yml` moet precies `https://stap.zmeel.nl` zijn.
+  Open je Stap via een ander adres (bijvoorbeeld het IP-adres), dan werken
+  inloggen en opslaan daar niet. Dat is bewust: zo blijft het inlogcookie veilig.
+- Draait de proxy op de NAS zelf (zoals de reverse proxy van Synology DSM), dan
+  kun je de poort afschermen met `'127.0.0.1:3000:3000'` in plaats van
+  `'3000:3000'`. Stap is dan alleen nog via HTTPS bereikbaar.
 
 ## Ontwikkelen
 
