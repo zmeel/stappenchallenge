@@ -4,7 +4,7 @@ services:
     container_name: stap
     restart: unless-stopped
     ports:
-      - '127.0.0.1:3333:3000' # only reachable via the reverse proxy on the NAS
+      - '127.0.0.1:3131:3000' # only reachable via the reverse proxy on the NAS
     environment:
       # The exact address you open Stap on (needed for secure form submissions).
       ORIGIN: https://stap.zmeel.nl
