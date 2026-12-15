@@ -11,9 +11,16 @@ stappen in via een Excel-achtig raster; iedereen ziet het klassement.
 Werkt op elke NAS met Docker / Container Manager (Synology, QNAP, Unraid, …).
 
 1. Kopieer deze map naar je NAS, bijvoorbeeld naar `/volume1/docker/stap`.
-2. Controleer `ORIGIN` in `docker-compose.yml`: dat moet het adres zijn waarmee je
-   Stap opent (nu `https://stap.zmeel.nl`, zie [Reverse proxy](#reverse-proxy-https)).
-   Klopt dit adres niet, dan werken formulieren (inloggen, opslaan) niet.
+2. Maak je eigen instellingen aan door `.env.example` te kopiëren naar `.env`:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Vul in `.env` bij `ORIGIN` het adres in waarmee je Stap opent en bij `STAP_PORT`
+   de poort waar je reverse proxy naartoe stuurt (zie [Reverse proxy](#reverse-proxy-https)).
+   `.env` staat niet in Git, dus je adres komt niet op GitHub.
+
 3. Start de container:
 
    ```bash
@@ -46,16 +53,17 @@ docker compose stop && cp -r data data-backup-$(date +%F) && docker compose star
 
 ### Reverse proxy (HTTPS)
 
-Stap draait achter een reverse proxy op **https://stap.zmeel.nl**:
+Stap draait achter een reverse proxy met HTTPS op de NAS zelf (bijvoorbeeld de
+reverse proxy van Synology DSM):
 
-- Laat de proxy `https://stap.zmeel.nl` doorsturen naar `http://localhost:3131`.
-- `ORIGIN` in `docker-compose.yml` moet precies `https://stap.zmeel.nl` zijn.
-  Open je Stap via een ander adres (bijvoorbeeld het IP-adres), dan werken
-  inloggen en opslaan daar niet. Dat is bewust: zo blijft het inlogcookie veilig.
-- De poort staat als `'127.0.0.1:3131:3000'`: poort 3131 op de NAS, alleen
-  bereikbaar voor de reverse proxy op de NAS zelf. Binnen de container draait
-  Stap op poort 3000; dat getal laat je staan. Is 3131 bezet, verander dan
-  alleen het middelste getal.
+- Laat de proxy je adres (`ORIGIN`) doorsturen naar `http://localhost:<STAP_PORT>`.
+- `ORIGIN` in `.env` moet precies het adres zijn waarmee je Stap opent, inclusief
+  `https://` en zonder `/` aan het eind. Open je Stap via een ander adres (bijvoorbeeld
+  het IP-adres), dan werken inloggen en opslaan daar niet. Dat is bewust: zo blijft
+  het inlogcookie veilig.
+- De poort is alleen bereikbaar vanaf de NAS zelf (`127.0.0.1`), dus Stap is alleen
+  via HTTPS te bereiken. Binnen de container draait Stap op poort 3000; dat getal
+  hoef je nergens aan te passen.
 
 ### Problemen oplossen
 

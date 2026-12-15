@@ -1,12 +1,14 @@
+# Personal settings (web address, port) live in .env, which is not stored in Git.
+# Copy .env.example to .env and fill it in.
 services:
   stap:
     build: .
     container_name: stap
     restart: unless-stopped
     ports:
-      - '127.0.0.1:3131:3000' # only reachable via the reverse proxy on the NAS
+      # Only reachable via the reverse proxy on the NAS itself.
+      - '127.0.0.1:${STAP_PORT:-3000}:3000'
     environment:
-      # The exact address you open Stap on (needed for secure form submissions).
-      ORIGIN: https://stap.zmeel.nl
+      ORIGIN: ${ORIGIN:?Zet ORIGIN in .env (zie .env.example)}
     volumes:
       - ./data:/data
