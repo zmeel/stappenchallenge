@@ -1,44 +1,30 @@
 import { eq } from 'drizzle-orm';
 import { randomBytes } from 'node:crypto';
-import { addDays, todayIso } from '$lib/shared/dates';
 import { db } from '../db';
-import { settings, type Settings } from '../db/schema';
+import { settings } from '../db/schema';
 
 const SETTINGS_ID = 1;
 
-export type EditableSettings = Omit<Settings, 'id'>;
-
-/** Returns the single settings row, creating sensible defaults on first use. */
-export function getSettings(): Settings {
+/** The site-wide invite code needed to register; created on first use. */
+export function getInviteCode(): string {
 	const existing = db.select().from(settings).where(eq(settings.id, SETTINGS_ID)).get();
-	if (existing) return existing;
-	const defaults = { id: SETTINGS_ID, ...defaultSettings() };
-	db.insert(settings).values(defaults).run();
-	return defaults;
+	if (existing) return existing.inviteCode;
+	const inviteCode = generateInviteCode();
+	db.insert(settings).values({ id: SETTINGS_ID, inviteCode }).run();
+	return inviteCode;
 }
 
-export function updateSettings(values: EditableSettings): void {
-	getSettings();
-	db.update(settings).set(values).where(eq(settings.id, SETTINGS_ID)).run();
+export function setInviteCode(inviteCode: string): void {
+	getInviteCode();
+	db.update(settings).set({ inviteCode }).where(eq(settings.id, SETTINGS_ID)).run();
 }
 
 export function inviteCodeMatches(code: string): boolean {
-	return normalizeCode(code) === normalizeCode(getSettings().inviteCode);
+	return normalizeCode(code) === normalizeCode(getInviteCode());
 }
 
 export function generateInviteCode(): string {
 	return randomBytes(4).toString('hex').toUpperCase();
-}
-
-function defaultSettings(): EditableSettings {
-	const today = todayIso();
-	return {
-		maxTeamSize: 5,
-		startDate: today,
-		endDate: addDays(today, 27),
-		inviteCode: generateInviteCode(),
-		entryLocked: false
-	};
 }
 
 function normalizeCode(code: string): string {

@@ -12,7 +12,7 @@
 
 <PageHeader
 	title="Mijn stappen"
-	subtitle="Vul je stappen per dag in. Wijzigingen worden automatisch opgeslagen."
+	subtitle="{data.challengeName}: vul je stappen per dag in. Wijzigingen worden automatisch opgeslagen."
 />
 
 <div class="mb-6 space-y-3">

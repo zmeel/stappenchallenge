@@ -25,7 +25,14 @@ npm run build        # productiebuild in build/
 ```
 
 De database staat in `DATABASE_PATH` (standaard `./data/stap.db`). Migraties
-draaien automatisch bij het opstarten van de server.
+draaien automatisch bij het opstarten van de server. Controleer een migratie die
+tabellen ombouwt altijd op een kopie van een bestaande database: gegevens van
+deelnemers mogen nooit verloren gaan.
+
+**Challenges:** de actieve challenge is die met het hoogste id
+(`getActiveChallenge()`). Teams en teamlidmaatschap horen bij een challenge;
+stappen niet (die staan per datum). Geef in services en routes altijd expliciet
+de challenge mee in plaats van aan te nemen dat er maar één is.
 
 ## Mappenstructuur
 
@@ -35,7 +42,7 @@ src/
     server/          # alleen server-side: database, auth, businesslogica
       db/            # schema.ts, verbinding, migraties
       auth/          # wachtwoorden, sessies, guards
-      services/      # één bestand per domein: teams, steps, settings, users, leaderboard
+      services/      # één bestand per domein: challenges, teams, steps, settings, users, leaderboard
       validation.ts  # Zod-schema's
     shared/          # code voor client én server (datums, getalnotatie, stappen parsen)
     components/      # herbruikbare Svelte-componenten

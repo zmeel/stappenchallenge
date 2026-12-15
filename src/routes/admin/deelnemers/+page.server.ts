@@ -1,13 +1,18 @@
 import { fail } from '@sveltejs/kit';
 import { requireAdmin } from '$lib/server/auth/guards';
+import { getActiveChallenge } from '$lib/server/services/challenges';
 import { assignUserToTeam, listTeamsWithMemberCount } from '$lib/server/services/teams';
 import { listUsersWithTeam, resetPassword, setAdminRole } from '$lib/server/services/users';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = () => ({
-	users: listUsersWithTeam(),
-	teams: listTeamsWithMemberCount()
-});
+export const load: PageServerLoad = () => {
+	const challenge = getActiveChallenge();
+	return {
+		challengeName: challenge.name,
+		users: listUsersWithTeam(challenge.id),
+		teams: listTeamsWithMemberCount(challenge.id)
+	};
+};
 
 async function readUserId(request: Request) {
 	const formData = await request.formData();

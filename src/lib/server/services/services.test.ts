@@ -1,16 +1,37 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { addDays, todayIso } from '$lib/shared/dates';
 import { resetDatabase } from '../test-helpers';
-import { rankParticipants, rankTeams } from './leaderboard';
-import { getSettings, updateSettings } from './settings';
+import {
+	getActiveChallenge,
+	listArchivedChallenges,
+	startNewChallenge,
+	updateActiveChallenge
+} from './challenges';
+import { rankParticipants, rankTeams, recentChallengeDates } from './leaderboard';
+import { getInviteCode } from './settings';
 import { getStepsByDate, saveSteps } from './steps';
-import { assignUserToTeam, createNextTeam, deleteTeam, joinTeam, renameTeam } from './teams';
-import { authenticate, registerUser } from './users';
+import {
+	assignUserToTeam,
+	createNextTeam,
+	currentTeamIdOf,
+	deleteTeam,
+	joinTeam,
+	renameTeam
+} from './teams';
+import { authenticate, listUsersWithTeam, registerUser } from './users';
 
 const today = todayIso();
 
+function configureActiveChallenge(
+	changes: Partial<Parameters<typeof updateActiveChallenge>[0]> = {}
+) {
+	const { id: _id, createdAt: _createdAt, ...current } = getActiveChallenge();
+	const result = updateActiveChallenge({ ...current, ...changes });
+	if (!result.ok) throw new Error(result.error);
+}
+
 async function register(name: string) {
-	const inviteCode = getSettings().inviteCode;
+	const inviteCode = getInviteCode();
 	const result = await registerUser({
 		name,
 		email: `${name}@test.nl`,
@@ -23,8 +44,7 @@ async function register(name: string) {
 
 beforeEach(() => {
 	resetDatabase();
-	updateSettings({
-		...getSettings(),
+	configureActiveChallenge({
 		startDate: addDays(today, -10),
 		endDate: addDays(today, 10),
 		maxTeamSize: 2
@@ -78,13 +98,16 @@ describe('teams', () => {
 		expect(renameTeam(member.id, team1.id, '  Snelle Benen ').ok).toBe(true);
 	});
 
-	it('only deletes empty teams', async () => {
-		const team = createNextTeam();
+	it('lets the admin move and remove participants', async () => {
+		const [team1, team2] = [createNextTeam(), createNextTeam()];
 		const user = await register('lid');
-		joinTeam(user.id, team.id);
-		expect(deleteTeam(team.id).ok).toBe(false);
+		joinTeam(user.id, team1.id);
+		expect(assignUserToTeam(user.id, team2.id).ok).toBe(true);
+		expect(currentTeamIdOf(user.id)).toBe(team2.id);
+		expect(deleteTeam(team2.id).ok).toBe(false);
 		assignUserToTeam(user.id, null);
-		expect(deleteTeam(team.id).ok).toBe(true);
+		expect(currentTeamIdOf(user.id)).toBeNull();
+		expect(deleteTeam(team2.id).ok).toBe(true);
 	});
 });
 
@@ -106,7 +129,7 @@ describe('steps', () => {
 		]);
 		expect(future.ok).toBe(false);
 		expect(outside.ok).toBe(false);
-		updateSettings({ ...getSettings(), entryLocked: true });
+		configureActiveChallenge({ entryLocked: true });
 		expect(saveSteps(user.id, [{ date: today, steps: 1 }])[0].ok).toBe(false);
 	});
 });
@@ -124,12 +147,74 @@ describe('leaderboard', () => {
 		]);
 		saveSteps(b.id, [{ date: today, steps: 2000 }]);
 		saveSteps(c.id, [{ date: today, steps: 5000 }]);
-		const standings = rankTeams();
+		const standings = rankTeams(getActiveChallenge());
 		expect(standings.map((team) => [team.name, team.totalSteps])).toEqual([
 			['Team 1', 6000],
 			['Team 2', 5000]
 		]);
 		expect(standings[0].averagePerMember).toBe(3000);
-		expect(rankParticipants()[0]).toMatchObject({ name: 'c', totalSteps: 5000 });
+		expect(rankParticipants(getActiveChallenge())[0]).toMatchObject({
+			name: 'c',
+			totalSteps: 5000
+		});
+	});
+
+	it('limits recent dates to the challenge period', () => {
+		configureActiveChallenge({ startDate: addDays(today, -2), endDate: addDays(today, 10) });
+		expect(recentChallengeDates(getActiveChallenge())).toEqual([
+			addDays(today, -2),
+			addDays(today, -1),
+			today
+		]);
+	});
+});
+
+describe('challenges', () => {
+	it('rejects overlapping periods and a new challenge that starts too early', () => {
+		const first = getActiveChallenge();
+		const tooEarly = startNewChallenge({
+			name: 'Volgende',
+			startDate: first.endDate,
+			endDate: addDays(first.endDate, 30),
+			maxTeamSize: 5
+		});
+		expect(tooEarly.ok).toBe(false);
+		startNewChallenge({
+			name: 'Volgende',
+			startDate: addDays(first.endDate, 1),
+			endDate: addDays(first.endDate, 30),
+			maxTeamSize: 5
+		});
+		const overlapping = updateActiveChallenge({
+			...getActiveChallenge(),
+			startDate: first.endDate
+		});
+		expect(overlapping.ok).toBe(false);
+	});
+
+	it('archives the previous challenge with its teams and scores', async () => {
+		const team = createNextTeam();
+		const user = await register('loper');
+		joinTeam(user.id, team.id);
+		saveSteps(user.id, [{ date: today, steps: 7000 }]);
+		const previous = getActiveChallenge();
+
+		const result = startNewChallenge({
+			name: 'Challenge 2',
+			startDate: addDays(today, 11),
+			endDate: addDays(today, 40),
+			maxTeamSize: 4
+		});
+		expect(result.ok).toBe(true);
+
+		expect(getActiveChallenge().name).toBe('Challenge 2');
+		expect(listArchivedChallenges().map((challenge) => challenge.id)).toEqual([previous.id]);
+		expect(listArchivedChallenges()[0].entryLocked).toBe(true);
+		expect(rankTeams(previous)[0]).toMatchObject({ name: 'Team 1', totalSteps: 7000 });
+		expect(rankTeams(getActiveChallenge())).toEqual([]);
+		expect(currentTeamIdOf(user.id)).toBeNull();
+		expect(createNextTeam().name).toBe('Team 1');
+		expect(renameTeam(user.id, team.id, 'Oud team').ok).toBe(false);
+		expect(listUsersWithTeam(previous.id)[0]).toMatchObject({ name: 'loper', teamName: 'Team 1' });
 	});
 });

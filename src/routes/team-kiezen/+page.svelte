@@ -14,7 +14,7 @@
 
 <PageHeader
 	title="Kies je team"
-	subtitle="Sluit je aan bij een team met nog plek. Teams kunnen maximaal {data.maxTeamSize} deelnemers hebben."
+	subtitle="Sluit je aan bij een team voor {data.challengeName}. Teams kunnen maximaal {data.maxTeamSize} deelnemers hebben."
 />
 
 {#if data.teams.length === 0}

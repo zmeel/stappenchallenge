@@ -17,6 +17,14 @@ async function register(page: Page, name: string, email: string, code?: string) 
 	await page.getByRole('button', { name: 'Account aanmaken' }).click();
 }
 
+async function login(page: Page, email: string) {
+	await page.goto('/inloggen');
+	await page.getByLabel('E-mailadres').fill(email);
+	await page.getByLabel('Wachtwoord').fill(PASSWORD);
+	await page.getByRole('button', { name: 'Inloggen' }).click();
+	await expect(page).toHaveURL('/');
+}
+
 async function joinTeam(page: Page, teamName: string) {
 	await page.getByText(teamName, { exact: true }).click();
 	await page.getByRole('button', { name: 'Aansluiten' }).click();
@@ -27,10 +35,11 @@ test.describe.serial('stappenchallenge', () => {
 	test('first user becomes admin and sets up the challenge', async ({ page }) => {
 		await register(page, 'Anna de Vries', 'anna@example.nl');
 		await expect(page).toHaveURL('/admin');
-		await page.getByLabel('Startdatum').fill(isoDaysAgo(10));
-		await page.getByRole('button', { name: 'Instellingen opslaan' }).click();
-		await expect(page.getByText('Instellingen opgeslagen.')).toBeVisible();
-		inviteCode = (await page.getByLabel('Uitnodigingscode').inputValue()).trim();
+		const activeChallenge = page.locator('form[action="?/saveChallenge"]');
+		await activeChallenge.getByLabel('Startdatum').fill(isoDaysAgo(10));
+		await page.getByRole('button', { name: 'Challenge opslaan' }).click();
+		await expect(page.getByText('Challenge opgeslagen.')).toBeVisible();
+		inviteCode = (await page.locator('dd.font-mono').textContent())?.trim() ?? '';
 
 		await page.getByRole('link', { name: 'Teams', exact: true }).click();
 		await page.getByLabel('Aantal').fill('3');
@@ -42,11 +51,7 @@ test.describe.serial('stappenchallenge', () => {
 	});
 
 	test('participant enters steps like in a spreadsheet', async ({ page }) => {
-		await page.goto('/inloggen');
-		await page.getByLabel('E-mailadres').fill('anna@example.nl');
-		await page.getByLabel('Wachtwoord').fill(PASSWORD);
-		await page.getByRole('button', { name: 'Inloggen' }).click();
-		await expect(page).toHaveURL('/');
+		await login(page, 'anna@example.nl');
 		await page.goto('/stappen');
 
 		const firstDay = page.locator(`input[data-date="${isoDaysAgo(10)}"]`);
@@ -95,5 +100,33 @@ test.describe.serial('stappenchallenge', () => {
 		await page.goto('/klassement');
 		await expect(page.getByText('Snelle Benen').first()).toBeVisible();
 		await expect(page.getByText('14.500').first()).toBeVisible();
+	});
+
+	test('admin starts a new challenge and the old one moves to the archive', async ({ page }) => {
+		await login(page, 'anna@example.nl');
+		await page.goto('/admin');
+		const activeChallenge = page.locator('form[action="?/saveChallenge"]');
+		await activeChallenge.getByLabel('Einddatum').fill(isoDaysAgo(1));
+		await page.getByRole('button', { name: 'Challenge opslaan' }).click();
+		await expect(page.getByText('Challenge opgeslagen.')).toBeVisible();
+
+		const newChallenge = page.locator('form[action="?/startChallenge"]');
+		await newChallenge.getByLabel('Naam').fill('Stappenchallenge Lente');
+		await newChallenge.getByLabel('Startdatum').fill(isoDaysAgo(0));
+		page.once('dialog', (dialog) => dialog.accept());
+		await page.getByRole('button', { name: 'Challenge starten' }).click();
+		await expect(page.getByText('Stappenchallenge Lente is gestart')).toBeVisible();
+
+		await page.goto('/stappen');
+		await expect(page).toHaveURL('/team-kiezen');
+		await expect(page.getByText('Er zijn nog geen teams')).toBeVisible();
+
+		await page.goto('/klassement');
+		await page.getByRole('link', { name: 'Eerdere challenges' }).click();
+		await expect(page.getByText('Snelle Benen')).toBeVisible();
+		await expect(page.getByText('14.500 stappen')).toBeVisible();
+		await page.getByRole('link', { name: /Stappenchallenge \d{4}/ }).click();
+		await expect(page.getByRole('heading', { name: /Stappenchallenge \d{4}/ })).toBeVisible();
+		await expect(page.getByText('Eindstand')).toBeVisible();
 	});
 });

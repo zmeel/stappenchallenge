@@ -9,7 +9,9 @@
 <svelte:head><title>Teams · Beheer · Stap</title></svelte:head>
 
 <section class="card mb-6" aria-labelledby="new-team-title">
-	<h2 id="new-team-title" class="text-lg font-semibold">Teams toevoegen</h2>
+	<h2 id="new-team-title" class="text-lg font-semibold">
+		Teams toevoegen aan {data.challengeName}
+	</h2>
 	<p class="mt-1 text-sm text-stone-600">
 		Nieuwe teams krijgen automatisch een naam (Team 1, Team 2, …). Teamleden kunnen die naam later
 		zelf aanpassen.

@@ -20,7 +20,12 @@
 <svelte:head><title>{data.team.name} · Stap</title></svelte:head>
 
 <div class="mb-6 sm:mb-8">
-	<p class="eyebrow">Team</p>
+	<p class="eyebrow">
+		Team · {data.challenge.name}
+		{#if !data.challenge.isActive}
+			· <a href="/archief/{data.challenge.id}" class="text-brand-700 hover:underline">archief</a>
+		{/if}
+	</p>
 	{#if editing}
 		<form
 			method="POST"
@@ -125,7 +130,10 @@
 </section>
 
 <p class="mt-6">
-	<a href="/klassement" class="text-sm font-semibold text-brand-700 hover:underline">
+	<a
+		href={data.challenge.isActive ? '/klassement' : `/archief/${data.challenge.id}`}
+		class="text-sm font-semibold text-brand-700 hover:underline"
+	>
 		← Naar het klassement
 	</a>
 </p>

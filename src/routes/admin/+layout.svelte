@@ -5,7 +5,7 @@
 	let { children } = $props();
 
 	const tabs = [
-		{ href: '/admin', label: 'Instellingen' },
+		{ href: '/admin', label: 'Challenge' },
 		{ href: '/admin/teams', label: 'Teams' },
 		{ href: '/admin/deelnemers', label: 'Deelnemers' }
 	];

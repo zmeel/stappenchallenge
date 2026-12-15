@@ -11,11 +11,11 @@
 	let myTeamRank = $derived(data.teams.findIndex((team) => team.id === user.teamId) + 1);
 	let challengeStatus = $derived(describeChallenge(data.challenge));
 
-	function describeChallenge({ startDate, endDate, today }: typeof data.challenge): string {
+	function describeChallenge({ name, startDate, endDate, today }: typeof data.challenge): string {
 		const period = `${formatDayMonth(startDate)} t/m ${formatDayMonth(endDate)}`;
-		if (today < startDate) return `De challenge start op ${formatDayMonth(startDate)} (${period}).`;
-		if (today > endDate) return `De challenge is afgelopen (${period}).`;
-		return `De challenge loopt van ${period}.`;
+		if (today < startDate) return `${name} start op ${formatDayMonth(startDate)} (${period}).`;
+		if (today > endDate) return `${name} is afgelopen (${period}).`;
+		return `${name} loopt van ${period}.`;
 	}
 </script>
 

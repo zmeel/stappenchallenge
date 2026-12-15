@@ -16,6 +16,7 @@
 <section class="card overflow-hidden p-0 sm:p-0" aria-labelledby="users-title">
 	<h2 id="users-title" class="border-b border-stone-200 px-5 py-4 text-lg font-semibold">
 		Deelnemers <span class="font-normal text-stone-500">({data.users.length})</span>
+		<span class="block text-sm font-normal text-stone-500">Teams van {data.challengeName}</span>
 	</h2>
 	<ul class="divide-y divide-stone-100">
 		{#each data.users as user (user.id)}

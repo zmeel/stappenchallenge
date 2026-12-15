@@ -5,35 +5,61 @@ registreren hun dagelijkse stappen; iedereen kan alle scores zien.
 
 ## 1. Rollen
 
-| Rol           | Mag                                                                                                                                                                                                |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Bezoeker**  | Inloggen, registreren (met uitnodigingscode).                                                                                                                                                      |
-| **Deelnemer** | Aansluiten bij een team (eenmalig), teamnaam wijzigen van het eigen team, eigen stappen invoeren, alle scores en teams bekijken.                                                                   |
-| **Admin**     | Alles wat een deelnemer mag, plus: instellingen beheren, teams aanmaken/verwijderen, deelnemers van team wisselen of uit een team halen, wachtwoorden resetten, admin-rechten toekennen/intrekken. |
+| Rol           | Mag                                                                                                                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Bezoeker**  | Inloggen, registreren (met uitnodigingscode).                                                                                                                                                               |
+| **Deelnemer** | Per challenge aansluiten bij een team (eenmalig), teamnaam wijzigen van het eigen team, eigen stappen invoeren, alle scores en teams bekijken.                                                              |
+| **Admin**     | Alles wat een deelnemer mag, plus: challenges beheren en starten, teams aanmaken/verwijderen, deelnemers van team wisselen of uit een team halen, wachtwoorden resetten, admin-rechten toekennen/intrekken. |
 
 - De **eerste gebruiker** die zich registreert wordt automatisch admin en heeft
   geen uitnodigingscode nodig.
 - Een admin kan zichzelf geen admin-rechten afnemen (er blijft altijd minstens één admin).
 
-## 2. Instellingen (alleen admin)
+## 2. Challenges (alleen admin)
 
-| Instelling               | Type               | Standaard               | Toelichting                                                                                                   |
-| ------------------------ | ------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Max. deelnemers per team | geheel getal 1–100 | 5                       | Wordt verlaagd onder het huidige aantal leden? Bestaande leden blijven, nieuwe aanmeldingen worden geweigerd. |
-| Startdatum challenge     | datum              | vandaag                 | Eerste dag waarop stappen kunnen worden ingevoerd.                                                            |
-| Einddatum challenge      | datum              | vandaag + 27 dagen      | Moet ≥ startdatum zijn.                                                                                       |
-| Uitnodigingscode         | tekst 4–40 tekens  | willekeurig gegenereerd | Vereist bij registratie (hoofdletterongevoelig).                                                              |
-| Invoer vergrendeld       | ja/nee             | nee                     | Na afloop: niemand kan nog stappen wijzigen.                                                                  |
+Er is altijd precies **één actieve challenge**: de meest recent gestarte. Alle
+eerdere challenges staan in het **archief** en zijn alleen nog te bekijken.
+
+### Instellingen van de actieve challenge
+
+| Instelling               | Type               | Standaard                 | Toelichting                                                                                                   |
+| ------------------------ | ------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Naam                     | tekst 2–60 tekens  | `Stappenchallenge <jaar>` | Bijvoorbeeld "Stappenchallenge 2027".                                                                         |
+| Startdatum               | datum              | vandaag                   | Eerste dag waarop stappen kunnen worden ingevoerd.                                                            |
+| Einddatum                | datum              | vandaag + 27 dagen        | Moet ≥ startdatum zijn.                                                                                       |
+| Max. deelnemers per team | geheel getal 1–100 | 5                         | Wordt verlaagd onder het huidige aantal leden? Bestaande leden blijven, nieuwe aanmeldingen worden geweigerd. |
+| Invoer vergrendeld       | ja/nee             | nee                       | Na afloop: niemand kan nog stappen wijzigen.                                                                  |
+
+- De periodes van challenges mogen elkaar **niet overlappen**.
+
+### Nieuwe challenge starten
+
+- De admin vult naam, start- en einddatum en teamgrootte in. De startdatum moet
+  **na de einddatum** van de huidige challenge liggen.
+- De huidige challenge wordt dan automatisch **vergrendeld en gearchiveerd**.
+- De nieuwe challenge begint **zonder teams**: de admin maakt nieuwe teams aan en
+  iedere deelnemer kiest opnieuw een team. Accounts blijven bestaan.
+- Stappen worden per datum bewaard; een challenge telt alleen de stappen binnen
+  haar eigen periode.
+
+### Algemene instelling
+
+| Instelling       | Type              | Standaard               | Toelichting                                                                                   |
+| ---------------- | ----------------- | ----------------------- | --------------------------------------------------------------------------------------------- |
+| Uitnodigingscode | tekst 4–40 tekens | willekeurig gegenereerd | Vereist bij registratie (hoofdletterongevoelig). Geldt voor de hele site, niet per challenge. |
 
 ## 3. Teams
 
-- De admin maakt teams aan met één klik; de naam is automatisch `Team N`, waarbij
-  N het eerstvolgende vrije nummer is.
+- Teams horen bij één challenge. De admin maakt teams aan in de actieve challenge;
+  de naam is automatisch `Team N`, waarbij N het eerstvolgende vrije nummer binnen
+  die challenge is.
 - Een team kan alleen verwijderd worden als het leeg is.
-- **Aansluiten**: een deelnemer zonder team kiest een team dat nog plek heeft.
+- **Aansluiten**: een deelnemer zonder team in de actieve challenge kiest een team
+  dat nog plek heeft.
   Daarna kan alleen de admin de deelnemer verplaatsen of uit het team halen.
-- **Teamnaam wijzigen**: ieder lid van het team mag dit. Regels: 2–40 tekens,
-  wordt getrimd, uniek (hoofdletterongevoelig).
+- **Teamnaam wijzigen**: ieder lid van het team mag dit, zolang de challenge actief
+  is. Regels: 2–40 tekens, wordt getrimd, uniek binnen de challenge
+  (hoofdletterongevoelig).
 - Volle teams worden getoond maar zijn niet selecteerbaar.
 
 ## 4. Stappen invoeren
@@ -46,7 +72,7 @@ dagen achteraf invullen.
 - **Desktop/tablet**: rijen = weken (ma t/m zo), kolommen = dagen, rechts een
   weektotaal. Onderaan het totaal over de hele challenge.
 - **Mobiel** (< 640 px): per week een verticale lijst met één invoerveld per dag.
-- Het raster beslaat de challengeperiode. Dagen buiten de periode zijn leeg en
+- Het raster beslaat de periode van de actieve challenge. Dagen buiten de periode zijn leeg en
   niet bewerkbaar; dagen na vandaag (Europe/Amsterdam) zijn vergrendeld.
 - Lege dagen in het verleden krijgen een subtiele markering ("nog invullen").
 
@@ -68,10 +94,14 @@ dagen achteraf invullen.
 
 ## 5. Inzicht
 
-- **Klassement teams**: gesorteerd op **totaal aantal stappen** (som van alle
-  leden). Toont ook aantal leden en gemiddelde per lid als extra info.
-- **Klassement individueel**: alle deelnemers, gesorteerd op totaal.
-- **Teampagina**: leden met hun totaal en hun stappen van de afgelopen 7 dagen.
+- **Klassement teams** (actieve challenge): gesorteerd op **totaal aantal stappen**
+  (som van alle leden, alleen binnen de challengeperiode). Toont ook aantal leden en
+  gemiddelde per lid als extra info.
+- **Klassement individueel**: alle deelnemers van de actieve challenge, gesorteerd op totaal.
+- **Teampagina**: leden met hun totaal en hun stappen van de laatste 7 dagen van de
+  challenge (tot en met vandaag).
+- **Archief**: lijst van eerdere challenges met winnaar en totaal; per challenge het
+  eindklassement van teams en deelnemers en de teampagina's (alleen lezen).
 - Iedereen (ingelogd) kan alle teams en alle scores zien.
 
 ## 6. Accounts
@@ -96,11 +126,16 @@ dagen achteraf invullen.
 ## 8. Datamodel
 
 ```
-users         id, name, email (uniek), password_hash, is_admin, team_id → teams, created_at
-teams         id, name (uniek), created_at
+challenges    id, name, start_date, end_date, max_team_size, entry_locked, created_at
+teams         id, challenge_id → challenges, name, created_at     uniek(challenge_id, name)
+team_members  challenge_id → challenges, user_id → users, team_id → teams
+                                                                    PK(challenge_id, user_id)
+users         id, name, email (uniek), password_hash, is_admin, created_at
 step_entries  user_id → users, date (YYYY-MM-DD), steps, updated_at   PK(user_id, date)
 sessions      id (sha256 van token), user_id → users, expires_at
-settings      id = 1, max_team_size, start_date, end_date, invite_code, entry_locked
+settings      id = 1, invite_code
+
+De actieve challenge is die met het hoogste id.
 ```
 
 ## 9. Pagina's
@@ -112,13 +147,15 @@ settings      id = 1, max_team_size, start_date, end_date, invite_code, entry_lo
 | `/`                 | ingelogd              | Overzicht: eigen totaal, teampositie, snelkoppeling naar invoer |
 | `/stappen`          | deelnemer             | Stappenraster                                                   |
 | `/klassement`       | ingelogd              | Team- en individueel klassement                                 |
+| `/archief`          | ingelogd              | Eerdere challenges                                              |
+| `/archief/[id]`     | ingelogd              | Eindklassement van een eerdere challenge                        |
 | `/teams/[id]`       | ingelogd              | Teampagina (+ naam wijzigen voor leden)                         |
 | `/team-kiezen`      | deelnemer zonder team | Teamkeuze                                                       |
 | `/account`          | ingelogd              | Wachtwoord wijzigen, uitloggen                                  |
-| `/admin`            | admin                 | Instellingen                                                    |
+| `/admin`            | admin                 | Actieve challenge, nieuwe challenge starten, uitnodigingscode   |
 | `/admin/teams`      | admin                 | Teams aanmaken/verwijderen                                      |
 | `/admin/deelnemers` | admin                 | Deelnemers beheren                                              |
 
 ## 10. Buiten scope (voor nu)
 
-E-mailnotificaties, koppeling met stappentellers/apps, meerdere challenges tegelijk.
+E-mailnotificaties, koppeling met stappentellers/apps, meerdere actieve challenges tegelijk.

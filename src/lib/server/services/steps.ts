@@ -3,8 +3,8 @@ import { dayState, type DayState } from '$lib/shared/calendar';
 import { isIsoDate, todayIso, type IsoDate } from '$lib/shared/dates';
 import { MAX_STEPS_PER_DAY } from '$lib/shared/steps';
 import { db } from '../db';
-import { stepEntries, type Settings } from '../db/schema';
-import { getSettings } from './settings';
+import { stepEntries, type Challenge } from '../db/schema';
+import { getActiveChallenge } from './challenges';
 
 export type StepChange = { date: IsoDate; steps: number | null };
 export type StepChangeResult = { date: IsoDate; ok: boolean; error?: string };
@@ -19,13 +19,13 @@ export function getStepsByDate(userId: number): Record<IsoDate, number> {
 	return Object.fromEntries(rows.map((row) => [row.date, row.steps]));
 }
 
-/** Saves a batch of changes; each change succeeds or fails on its own. */
+/** Saves a batch of changes within the active challenge; each change succeeds or fails on its own. */
 export function saveSteps(userId: number, changes: StepChange[]): StepChangeResult[] {
-	const settings = getSettings();
+	const challenge = getActiveChallenge();
 	const today = todayIso();
 	return db.transaction(() =>
 		changes.map((change) => {
-			const error = validateChange(change, settings, today);
+			const error = validateChange(change, challenge, today);
 			if (error) return { date: change.date, ok: false, error };
 			writeChange(userId, change);
 			return { date: change.date, ok: true };
@@ -40,14 +40,18 @@ const LOCK_MESSAGES: Record<Exclude<DayState, 'editable'>, string> = {
 };
 
 /** Returns why a date can't be edited, or null when it can. */
-export function whyDateIsLocked(date: IsoDate, settings: Settings, today: IsoDate): string | null {
+export function whyDateIsLocked(
+	date: IsoDate,
+	challenge: Challenge,
+	today: IsoDate
+): string | null {
 	if (!isIsoDate(date)) return 'Ongeldige datum';
-	const state = dayState(date, settings, today);
+	const state = dayState(date, challenge, today);
 	return state === 'editable' ? null : LOCK_MESSAGES[state];
 }
 
-function validateChange(change: StepChange, settings: Settings, today: IsoDate): string | null {
-	const lockReason = whyDateIsLocked(change.date, settings, today);
+function validateChange(change: StepChange, challenge: Challenge, today: IsoDate): string | null {
+	const lockReason = whyDateIsLocked(change.date, challenge, today);
 	if (lockReason) return lockReason;
 	const { steps } = change;
 	if (steps !== null && (!Number.isInteger(steps) || steps < 0 || steps > MAX_STEPS_PER_DAY)) {

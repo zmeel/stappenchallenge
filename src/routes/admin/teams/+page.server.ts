@@ -1,15 +1,19 @@
 import { fail } from '@sveltejs/kit';
 import { requireAdmin } from '$lib/server/auth/guards';
-import { getSettings } from '$lib/server/services/settings';
+import { getActiveChallenge } from '$lib/server/services/challenges';
 import { createNextTeam, deleteTeam, listTeamsWithMembers } from '$lib/server/services/teams';
 import type { Actions, PageServerLoad } from './$types';
 
 const MAX_TEAMS_PER_REQUEST = 20;
 
-export const load: PageServerLoad = () => ({
-	teams: listTeamsWithMembers(),
-	maxTeamSize: getSettings().maxTeamSize
-});
+export const load: PageServerLoad = () => {
+	const challenge = getActiveChallenge();
+	return {
+		challengeName: challenge.name,
+		teams: listTeamsWithMembers(challenge.id),
+		maxTeamSize: challenge.maxTeamSize
+	};
+};
 
 export const actions: Actions = {
 	create: async ({ locals, request }) => {

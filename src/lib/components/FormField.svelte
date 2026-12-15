@@ -1,11 +1,24 @@
 <script lang="ts">
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
-	type Props = HTMLInputAttributes & { label: string; name: string; error?: string; hint?: string };
-	let { label, name, error, hint, ...inputProps }: Props = $props();
+	type Props = HTMLInputAttributes & {
+		label: string;
+		name: string;
+		/** Needed when two forms on one page have a field with the same name. */
+		id?: string;
+		error?: string;
+		hint?: string;
+	};
+	let { label, name, id: customId, error, hint, ...inputProps }: Props = $props();
 
-	let id = $derived(`field-${name}`);
-	let describedBy = $derived(error ? `${id}-error` : hint ? `${id}-hint` : undefined);
+	let id = $derived(customId ?? `field-${name}`);
+	let describedBy = $derived(describedById());
+
+	function describedById(): string | undefined {
+		if (error) return `${id}-error`;
+		if (hint) return `${id}-hint`;
+		return undefined;
+	}
 </script>
 
 <div>

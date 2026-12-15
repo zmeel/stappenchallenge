@@ -1,5 +1,5 @@
 import { requireTeamMember } from '$lib/server/auth/guards';
-import { getSettings } from '$lib/server/services/settings';
+import { getActiveChallenge } from '$lib/server/services/challenges';
 import { getStepsByDate } from '$lib/server/services/steps';
 import { getTeam } from '$lib/server/services/teams';
 import { buildCalendar } from '$lib/shared/calendar';
@@ -8,11 +8,12 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {
 	const user = requireTeamMember(locals);
-	const settings = getSettings();
+	const challenge = getActiveChallenge();
 	return {
-		weeks: buildCalendar(settings, todayIso()),
+		challengeName: challenge.name,
+		weeks: buildCalendar(challenge, todayIso()),
 		steps: getStepsByDate(user.id),
-		entryLocked: settings.entryLocked,
+		entryLocked: challenge.entryLocked,
 		teamName: getTeam(user.teamId)?.name ?? ''
 	};
 };

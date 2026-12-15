@@ -26,18 +26,29 @@ export const teamNameSchema = z.object({
 	name: z.string().trim().min(2, 'Minstens 2 tekens').max(40, 'Maximaal 40 tekens')
 });
 
-export const settingsSchema = z
-	.object({
-		maxTeamSize: z.coerce.number().int().min(1, 'Minimaal 1').max(100, 'Maximaal 100'),
-		startDate: isoDate,
-		endDate: isoDate,
-		inviteCode: z.string().trim().min(4, 'Minstens 4 tekens').max(40, 'Maximaal 40 tekens'),
-		entryLocked: z.preprocess((value) => value === 'on', z.boolean())
-	})
-	.refine((value) => value.endDate >= value.startDate, {
-		message: 'De einddatum moet op of na de startdatum liggen',
-		path: ['endDate']
-	});
+const endNotBeforeStart = {
+	check: (value: { startDate: string; endDate: string }) => value.endDate >= value.startDate,
+	issue: { message: 'De einddatum moet op of na de startdatum liggen', path: ['endDate'] }
+};
+
+const challengeFields = {
+	name: z.string().trim().min(2, 'Minstens 2 tekens').max(60, 'Maximaal 60 tekens'),
+	startDate: isoDate,
+	endDate: isoDate,
+	maxTeamSize: z.coerce.number().int().min(1, 'Minimaal 1').max(100, 'Maximaal 100')
+};
+
+export const newChallengeSchema = z
+	.object(challengeFields)
+	.refine(endNotBeforeStart.check, endNotBeforeStart.issue);
+
+export const challengeSettingsSchema = z
+	.object({ ...challengeFields, entryLocked: z.preprocess((value) => value === 'on', z.boolean()) })
+	.refine(endNotBeforeStart.check, endNotBeforeStart.issue);
+
+export const inviteCodeSchema = z.object({
+	inviteCode: z.string().trim().min(4, 'Minstens 4 tekens').max(40, 'Maximaal 40 tekens')
+});
 
 export const stepChangesSchema = z.object({
 	changes: z

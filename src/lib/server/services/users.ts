@@ -1,9 +1,9 @@
-import { asc, count, eq } from 'drizzle-orm';
+import { and, asc, count, eq } from 'drizzle-orm';
 import { failure, success, type Result } from '$lib/shared/result';
 import { generateTemporaryPassword, hashPassword, verifyPassword } from '../auth/password';
 import { invalidateAllSessionsOf } from '../auth/session';
 import { db } from '../db';
-import { teams, users, type User } from '../db/schema';
+import { teamMembers, teams, users, type User } from '../db/schema';
 import { inviteCodeMatches } from './settings';
 
 export type Registration = { name: string; email: string; password: string; inviteCode: string };
@@ -65,18 +65,23 @@ export function setAdminRole(actingUserId: number, userId: number, isAdmin: bool
 	return success();
 }
 
-export function listUsersWithTeam() {
+/** All accounts with their team in the given challenge (null when they have none). */
+export function listUsersWithTeam(challengeId: number) {
 	return db
 		.select({
 			id: users.id,
 			name: users.name,
 			email: users.email,
 			isAdmin: users.isAdmin,
-			teamId: users.teamId,
+			teamId: teams.id,
 			teamName: teams.name
 		})
 		.from(users)
-		.leftJoin(teams, eq(users.teamId, teams.id))
+		.leftJoin(
+			teamMembers,
+			and(eq(teamMembers.userId, users.id), eq(teamMembers.challengeId, challengeId))
+		)
+		.leftJoin(teams, eq(teams.id, teamMembers.teamId))
 		.orderBy(asc(users.name))
 		.all();
 }

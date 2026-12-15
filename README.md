@@ -34,6 +34,12 @@ Werkt op elke NAS met Docker / Container Manager (Synology, QNAP, Unraid, …).
 5. Ga naar **Beheer**, stel de start- en einddatum en teamgrootte in, maak teams aan
    en deel de uitnodiging (link + code) met de deelnemers.
 
+### Elk jaar een nieuwe challenge
+
+Ga naar **Beheer → Challenge → Nieuwe challenge starten**. De huidige challenge wordt
+vergrendeld en verhuist naar het archief (**Klassement → Eerdere challenges**). Maak
+daarna nieuwe teams aan; iedereen kiest opnieuw een team. Accounts blijven bestaan.
+
 ### Bijwerken
 
 ```bash

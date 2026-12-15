@@ -1,13 +1,18 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { requireUser } from '$lib/server/auth/guards';
-import { getSettings } from '$lib/server/services/settings';
+import { getActiveChallenge } from '$lib/server/services/challenges';
 import { joinTeam, listTeamsWithMembers } from '$lib/server/services/teams';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {
 	const user = requireUser(locals);
 	if (user.teamId !== null) redirect(303, `/teams/${user.teamId}`);
-	return { teams: listTeamsWithMembers(), maxTeamSize: getSettings().maxTeamSize };
+	const challenge = getActiveChallenge();
+	return {
+		challengeName: challenge.name,
+		teams: listTeamsWithMembers(challenge.id),
+		maxTeamSize: challenge.maxTeamSize
+	};
 };
 
 export const actions: Actions = {

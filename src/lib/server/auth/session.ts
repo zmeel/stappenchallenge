@@ -3,13 +3,15 @@ import { eq } from 'drizzle-orm';
 import { createHash, randomBytes } from 'node:crypto';
 import { db } from '../db';
 import { sessions, users, type User } from '../db/schema';
+import { currentTeamIdOf } from '../services/teams';
 
 export const SESSION_COOKIE = 'stap_session';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const SESSION_LIFETIME_MS = 30 * DAY_MS;
 const RENEW_THRESHOLD_MS = 15 * DAY_MS;
 
-export type SessionUser = Omit<User, 'passwordHash'>;
+/** The logged-in user; teamId is their team in the active challenge. */
+export type SessionUser = Omit<User, 'passwordHash'> & { teamId: number | null };
 
 export function createSession(userId: number): { token: string; expiresAt: Date } {
 	const token = randomBytes(32).toString('base64url');
@@ -68,7 +70,7 @@ function findSessionWithUser(sessionId: string) {
 		.get();
 	if (!row) return null;
 	const { passwordHash: _passwordHash, ...user } = row.user;
-	return { ...row, user };
+	return { ...row, user: { ...user, teamId: currentTeamIdOf(user.id) } };
 }
 
 function renewIfNeeded(sessionId: string, expiresAt: Date): Date {
