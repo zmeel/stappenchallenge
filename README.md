@@ -93,6 +93,17 @@ projectmap uit:
 sudo chown -R 1000:1000 data && docker compose up -d
 ```
 
+**`Formulier geweigerd` (of `Cross-site POST form submissions are forbidden`)**: het
+adres in je browser komt niet precies overeen met `ORIGIN` in `.env`. De melding toont
+beide adressen. Let op `http` vs. `https` en `www.`. Controleer wat de container
+gebruikt:
+
+```bash
+docker compose logs stap | grep "verwacht bezoekers"
+```
+
+Pas zo nodig `.env` aan en start opnieuw met `docker compose up -d`.
+
 ## Ontwikkelen
 
 ```bash

@@ -129,4 +129,18 @@ test.describe.serial('stappenchallenge', () => {
 		await expect(page.getByRole('heading', { name: /Stappenchallenge \d{4}/ })).toBeVisible();
 		await expect(page.getByText('Eindstand')).toBeVisible();
 	});
+
+	test('logging out works and forms from other sites are refused', async ({ page }) => {
+		await login(page, 'bram@example.nl');
+		const crossSite = await page.request.post('/uitloggen', {
+			headers: { origin: 'https://elders.example' },
+			form: { a: '1' }
+		});
+		expect(crossSite.status()).toBe(403);
+		expect(await crossSite.text()).toContain('Ontvangen van: https://elders.example');
+
+		await page.goto('/account');
+		await page.getByRole('button', { name: 'Uitloggen' }).click();
+		await expect(page).toHaveURL('/inloggen');
+	});
 });
