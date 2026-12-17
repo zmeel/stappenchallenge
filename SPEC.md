@@ -109,6 +109,10 @@ dagen achteraf invullen.
 - Registratie: naam (2–60 tekens), e-mailadres (uniek), wachtwoord (min. 8 tekens),
   uitnodigingscode.
 - Inloggen met e-mail + wachtwoord. Sessie via httpOnly-cookie, 30 dagen geldig.
+- Elke inlogpoging (gelukt of mislukt) gaat optioneel naar Notities (`POST /api/log`, met
+  `NOTITIES_URL` en `NOTITIES_API_TOKEN`) als `Stap · gelukt|mislukt · <e-mail> · <adres>`,
+  in de notitie `NOTITIES_LOG_NOTE` (standaard _Inlogpogingen Stap_). Nooit het wachtwoord.
+  Verstuurd zonder te wachten (time-out 5 s); een fout komt alleen in het log.
 - Wachtwoord vergeten: de admin reset het en krijgt eenmalig een tijdelijk
   wachtwoord te zien (geen e-mailserver nodig op de NAS).
 - Gebruiker kan eigen wachtwoord wijzigen.
