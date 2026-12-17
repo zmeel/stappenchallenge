@@ -71,6 +71,18 @@ reverse proxy van Synology DSM):
   via HTTPS te bereiken. Binnen de container draait Stap op poort 3000; dat getal
   hoef je nergens aan te passen.
 
+### Inlogpogingen in Notities
+
+Zet `NOTITIES_URL` (bijv. `http://192.168.1.10:8080`) en `NOTITIES_API_TOKEN` (het
+`NOTITIES_API_TOKEN` van Notities) in `.env` en voer `docker compose up -d` uit. Elke
+inlogpoging komt dan als regel in de notitie _Inlogpogingen Stap_, bijvoorbeeld
+`2026-12-17 09:30:12 · Stap · mislukt · jan@voorbeeld.nl · 203.0.113.7`. Het wachtwoord
+wordt nooit verstuurd. Is Notities onbereikbaar, dan werkt inloggen gewoon.
+
+Het adres van de bezoeker komt uit de header `X-Forwarded-For` die de reverse proxy
+toevoegt (`ADDRESS_HEADER` in `docker-compose.yml`). Ontbreekt die, dan staat er
+"onbekend adres".
+
 ### Problemen oplossen
 
 **`SqliteError: unable to open database file`**: de container mag niet schrijven in
