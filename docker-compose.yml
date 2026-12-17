@@ -10,5 +10,12 @@ services:
       - '127.0.0.1:${STAP_PORT:-3000}:3000'
     environment:
       ORIGIN: ${ORIGIN:?Zet ORIGIN in .env (zie .env.example)}
+      # The reverse proxy on the NAS adds the visitor's address; only it can reach the port.
+      ADDRESS_HEADER: X-Forwarded-For
+      XFF_DEPTH: '1'
+      # Optional: log every login attempt in Notities (see .env.example).
+      NOTITIES_URL: ${NOTITIES_URL:-}
+      NOTITIES_API_TOKEN: ${NOTITIES_API_TOKEN:-}
+      NOTITIES_LOG_NOTE: ${NOTITIES_LOG_NOTE:-Inlogpogingen Stap}
     volumes:
       - ./data:/data
