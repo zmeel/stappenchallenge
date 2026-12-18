@@ -1,4 +1,4 @@
-import type { SessionUser } from '$lib/server/auth/session';
+import type { SessionUser } from '#lib/server/auth/session.ts';
 
 export type NavItem = {
 	href: string;

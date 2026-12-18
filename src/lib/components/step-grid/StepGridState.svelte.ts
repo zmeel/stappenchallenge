@@ -1,6 +1,6 @@
 import { SvelteMap } from 'svelte/reactivity';
-import type { IsoDate } from '$lib/shared/dates';
-import { formatSteps, parseSteps, splitPastedValues } from '$lib/shared/steps';
+import type { IsoDate } from '#lib/shared/dates.ts';
+import { formatSteps, parseSteps, splitPastedValues } from '#lib/shared/steps.ts';
 
 export type CellStatus = 'idle' | 'saving' | 'saved' | 'error';
 

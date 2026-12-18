@@ -1,8 +1,8 @@
 import { fail } from '@sveltejs/kit';
-import { requireAdmin } from '$lib/server/auth/guards';
-import { getActiveChallenge } from '$lib/server/services/challenges';
-import { assignUserToTeam, listTeamsWithMemberCount } from '$lib/server/services/teams';
-import { listUsersWithTeam, resetPassword, setAdminRole } from '$lib/server/services/users';
+import { requireAdmin } from '#lib/server/auth/guards.ts';
+import { getActiveChallenge } from '#lib/server/services/challenges.ts';
+import { assignUserToTeam, listTeamsWithMemberCount } from '#lib/server/services/teams.ts';
+import { listUsersWithTeam, resetPassword, setAdminRole } from '#lib/server/services/users.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {

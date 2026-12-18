@@ -1,13 +1,13 @@
 import { fail } from '@sveltejs/kit';
-import { requireAdmin } from '$lib/server/auth/guards';
-import type { Challenge } from '$lib/server/db/schema';
+import { requireAdmin } from '#lib/server/auth/guards.ts';
+import type { Challenge } from '#lib/server/db/schema.ts';
 import {
 	getActiveChallenge,
 	startNewChallenge,
 	updateActiveChallenge
-} from '$lib/server/services/challenges';
-import { generateInviteCode, getInviteCode, setInviteCode } from '$lib/server/services/settings';
-import { addDays, todayIso } from '$lib/shared/dates';
+} from '#lib/server/services/challenges.ts';
+import { generateInviteCode, getInviteCode, setInviteCode } from '#lib/server/services/settings.ts';
+import { addDays, todayIso } from '#lib/shared/dates.ts';
 import {
 	challengeSettingsSchema,
 	errorFor,
@@ -15,7 +15,7 @@ import {
 	formToObject,
 	inviteCodeSchema,
 	newChallengeSchema
-} from '$lib/server/validation';
+} from '#lib/server/validation.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ url }) => {

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Icon from '$lib/components/Icon.svelte';
-	import RankBadge from '$lib/components/RankBadge.svelte';
-	import StatCard from '$lib/components/StatCard.svelte';
-	import { trackSubmitting } from '$lib/components/forms';
-	import { formatDayMonth, WEEKDAY_LABELS, weekdayIndex } from '$lib/shared/dates';
-	import { formatSteps } from '$lib/shared/steps';
+	import Icon from '#lib/components/Icon.svelte';
+	import RankBadge from '#lib/components/RankBadge.svelte';
+	import StatCard from '#lib/components/StatCard.svelte';
+	import { trackSubmitting } from '#lib/components/forms.ts';
+	import { formatDayMonth, WEEKDAY_LABELS, weekdayIndex } from '#lib/shared/dates.ts';
+	import { formatSteps } from '#lib/shared/steps.ts';
 
 	let { data, form } = $props();
 	let editing = $state(false);

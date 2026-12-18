@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { TeamStanding } from '$lib/server/services/leaderboard';
-	import { formatSteps } from '$lib/shared/steps';
+	import type { TeamStanding } from '#lib/server/services/leaderboard.ts';
+	import { formatSteps } from '#lib/shared/steps.ts';
 	import RankBadge from './RankBadge.svelte';
 
 	let {

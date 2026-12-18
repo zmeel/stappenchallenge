@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
-import { requireAdmin } from '$lib/server/auth/guards';
-import { getActiveChallenge } from '$lib/server/services/challenges';
-import { createNextTeam, deleteTeam, listTeamsWithMembers } from '$lib/server/services/teams';
+import { requireAdmin } from '#lib/server/auth/guards.ts';
+import { getActiveChallenge } from '#lib/server/services/challenges.ts';
+import { createNextTeam, deleteTeam, listTeamsWithMembers } from '#lib/server/services/teams.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const MAX_TEAMS_PER_REQUEST = 20;

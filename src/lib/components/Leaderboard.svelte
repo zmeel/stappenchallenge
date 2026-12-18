@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ParticipantStanding, TeamStanding } from '$lib/server/services/leaderboard';
+	import type { ParticipantStanding, TeamStanding } from '#lib/server/services/leaderboard.ts';
 	import ParticipantStandings from './ParticipantStandings.svelte';
 	import TeamStandings from './TeamStandings.svelte';
 

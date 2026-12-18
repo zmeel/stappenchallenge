@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Alert from '$lib/components/Alert.svelte';
-	import FormField from '$lib/components/FormField.svelte';
-	import { trackSubmitting } from '$lib/components/forms';
-	import type { Challenge } from '$lib/server/db/schema';
+	import Alert from '#lib/components/Alert.svelte';
+	import FormField from '#lib/components/FormField.svelte';
+	import { trackSubmitting } from '#lib/components/forms.ts';
+	import type { Challenge } from '#lib/server/db/schema.ts';
 
 	type Props = { challenge: Challenge; saved: boolean; errors: Record<string, string> };
 	let { challenge, saved, errors }: Props = $props();

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import ChallengeSettingsForm from '$lib/components/admin/ChallengeSettingsForm.svelte';
-	import InvitationCard from '$lib/components/admin/InvitationCard.svelte';
-	import NewChallengeForm from '$lib/components/admin/NewChallengeForm.svelte';
+	import ChallengeSettingsForm from '#lib/components/admin/ChallengeSettingsForm.svelte';
+	import InvitationCard from '#lib/components/admin/InvitationCard.svelte';
+	import NewChallengeForm from '#lib/components/admin/NewChallengeForm.svelte';
 
 	let { data, form } = $props();
 

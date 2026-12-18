@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addDays, todayIso } from '$lib/shared/dates';
+import { addDays, todayIso } from '#lib/shared/dates.ts';
 import { resetDatabase } from '../test-helpers';
 import {
 	getActiveChallenge,

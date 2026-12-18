@@ -1,11 +1,13 @@
-import { redirect, type Handle, type ServerInit } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
+
 import {
 	deleteSessionCookie,
 	SESSION_COOKIE,
 	setSessionCookie,
 	validateSession
-} from '$lib/server/auth/session';
-import { rejectCrossSiteForm } from '$lib/server/csrf';
+} from '#lib/server/auth/session.ts';
+import { rejectCrossSiteForm } from '#lib/server/csrf.ts';
 
 const PUBLIC_PATHS = ['/inloggen', '/registreren'];
 

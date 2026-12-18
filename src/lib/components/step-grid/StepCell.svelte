@@ -1,8 +1,13 @@
 <script lang="ts">
-	import Icon from '$lib/components/Icon.svelte';
-	import type { CalendarDay } from '$lib/shared/calendar';
-	import { formatDayMonth, formatLongDate, WEEKDAY_LABELS, weekdayIndex } from '$lib/shared/dates';
-	import { formatSteps } from '$lib/shared/steps';
+	import Icon from '#lib/components/Icon.svelte';
+	import type { CalendarDay } from '#lib/shared/calendar.ts';
+	import {
+		formatDayMonth,
+		formatLongDate,
+		WEEKDAY_LABELS,
+		weekdayIndex
+	} from '#lib/shared/dates.ts';
+	import { formatSteps } from '#lib/shared/steps.ts';
 	import type { Cell } from './StepGridState.svelte';
 
 	type Props = {

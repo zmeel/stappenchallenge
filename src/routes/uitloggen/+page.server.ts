@@ -1,5 +1,9 @@
 import { redirect } from '@sveltejs/kit';
-import { deleteSessionCookie, invalidateSession, SESSION_COOKIE } from '$lib/server/auth/session';
+import {
+	deleteSessionCookie,
+	invalidateSession,
+	SESSION_COOKIE
+} from '#lib/server/auth/session.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => redirect(303, '/');

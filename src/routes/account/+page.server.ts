@@ -1,7 +1,12 @@
 import { fail } from '@sveltejs/kit';
-import { requireUser } from '$lib/server/auth/guards';
-import { changePassword } from '$lib/server/services/users';
-import { changePasswordSchema, errorFor, fieldErrors, formToObject } from '$lib/server/validation';
+import { requireUser } from '#lib/server/auth/guards.ts';
+import { changePassword } from '#lib/server/services/users.ts';
+import {
+	changePasswordSchema,
+	errorFor,
+	fieldErrors,
+	formToObject
+} from '#lib/server/validation.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {

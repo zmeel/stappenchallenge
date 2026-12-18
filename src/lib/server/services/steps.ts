@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
-import { dayState, type DayState } from '$lib/shared/calendar';
-import { isIsoDate, todayIso, type IsoDate } from '$lib/shared/dates';
-import { MAX_STEPS_PER_DAY } from '$lib/shared/steps';
+import { dayState, type DayState } from '#lib/shared/calendar.ts';
+import { isIsoDate, todayIso, type IsoDate } from '#lib/shared/dates.ts';
+import { MAX_STEPS_PER_DAY } from '#lib/shared/steps.ts';
 import { db } from '../db';
 import { stepEntries, type Challenge } from '../db/schema';
 import { getActiveChallenge } from './challenges';

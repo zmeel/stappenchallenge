@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Alert from '$lib/components/Alert.svelte';
-	import AuthCard from '$lib/components/AuthCard.svelte';
-	import FormField from '$lib/components/FormField.svelte';
-	import { trackSubmitting } from '$lib/components/forms';
+	import Alert from '#lib/components/Alert.svelte';
+	import AuthCard from '#lib/components/AuthCard.svelte';
+	import FormField from '#lib/components/FormField.svelte';
+	import { trackSubmitting } from '#lib/components/forms.ts';
 
 	let { form } = $props();
 	let submitting = $state(false);

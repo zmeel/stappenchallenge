@@ -1,5 +1,5 @@
 import { and, asc, count, eq } from 'drizzle-orm';
-import { failure, success, type Result } from '$lib/shared/result';
+import { failure, success, type Result } from '#lib/shared/result.ts';
 import { generateTemporaryPassword, hashPassword, verifyPassword } from '../auth/password';
 import { invalidateAllSessionsOf } from '../auth/session';
 import { db } from '../db';

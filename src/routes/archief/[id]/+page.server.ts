@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
-import { getChallenge, isActiveChallenge } from '$lib/server/services/challenges';
-import { rankParticipants, rankTeams } from '$lib/server/services/leaderboard';
+import { getChallenge, isActiveChallenge } from '#lib/server/services/challenges.ts';
+import { rankParticipants, rankTeams } from '#lib/server/services/leaderboard.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params }) => {

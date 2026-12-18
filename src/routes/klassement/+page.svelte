@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Leaderboard from '$lib/components/Leaderboard.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
+	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
 
 	let { data } = $props();
 </script>
