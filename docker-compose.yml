@@ -17,5 +17,15 @@ services:
       NOTITIES_URL: ${NOTITIES_URL:-}
       NOTITIES_API_TOKEN: ${NOTITIES_API_TOKEN:-}
       NOTITIES_LOG_NOTE: ${NOTITIES_LOG_NOTE:-Inlogpogingen Stap}
+    networks:
+      - default
+      # Notities on the same NAS: the login log goes to http://notities:8080 without
+      # crossing the home network. Create the network once, also without Notities:
+      #   sudo docker network create --subnet 172.16.90.0/24 notities-api
+      - notities-api
     volumes:
       - ./data:/data
+
+networks:
+  notities-api:
+    external: true

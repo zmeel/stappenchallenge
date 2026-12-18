@@ -21,9 +21,11 @@ Werkt op elke NAS met Docker / Container Manager (Synology, QNAP, Unraid, …).
    de poort waar je reverse proxy naartoe stuurt (zie [Reverse proxy](#reverse-proxy-https)).
    `.env` staat niet in Git, dus je adres komt niet op GitHub.
 
-3. Start de container:
+3. Maak eenmalig het netwerk naar Notities (zie
+   [Inlogpogingen in Notities](#inlogpogingen-in-notities)) en start de container:
 
    ```bash
+   docker network create --subnet 172.16.90.0/24 notities-api
    docker compose up -d --build
    ```
 
@@ -73,8 +75,12 @@ reverse proxy van Synology DSM):
 
 ### Inlogpogingen in Notities
 
-Zet `NOTITIES_URL` (bijv. `http://192.168.1.10:8080`) en `NOTITIES_API_TOKEN` (het
-`NOTITIES_API_TOKEN` van Notities) in `.env` en voer `docker compose up -d` uit. Elke
+Zet `NOTITIES_URL=http://notities:8080` en `NOTITIES_API_TOKEN` (het token van Stap uit
+`NOTITIES_LOG_TOKENS` van Notities) in `.env` en voer `docker compose up -d` uit. Stap
+praat met Notities via het Docker-netwerk `notities-api`, niet over het thuisnetwerk;
+maak dat eenmalig aan met `sudo docker network create --subnet 172.16.90.0/24 notities-api`
+(ook als je Notities niet gebruikt, anders start Stap niet). Staat de DSM-firewall aan,
+sta dan het subnet `172.16.90.0/24` toe. Elke
 inlogpoging komt dan als regel in de notitie _Inlogpogingen Stap_, bijvoorbeeld
 `2026-12-17 09:30:12 · Stap · mislukt · jan@voorbeeld.nl · 203.0.113.7`. Het wachtwoord
 wordt nooit verstuurd. Is Notities onbereikbaar, dan werkt inloggen gewoon.
