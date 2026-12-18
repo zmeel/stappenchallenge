@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ParticipantStanding } from '$lib/server/services/leaderboard';
-	import { formatSteps } from '$lib/shared/steps';
+	import type { ParticipantStanding } from '#lib/server/services/leaderboard.ts';
+	import { formatSteps } from '#lib/shared/steps.ts';
 	import RankBadge from './RankBadge.svelte';
 
 	type Props = { participants: ParticipantStanding[]; highlightUserId?: number | null };

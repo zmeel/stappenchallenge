@@ -1,5 +1,5 @@
 import { and, asc, count, eq, sql } from 'drizzle-orm';
-import { failure, success, type Result } from '$lib/shared/result';
+import { failure, success, type Result } from '#lib/shared/result.ts';
 import { db } from '../db';
 import { teamMembers, teams, users, type Team } from '../db/schema';
 import { getActiveChallenge, getChallenge } from './challenges';

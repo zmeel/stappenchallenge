@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import Alert from '$lib/components/Alert.svelte';
-	import FormField from '$lib/components/FormField.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import type { SubmitFunction } from '@sveltejs/kit';
+	import { enhance, type SubmitFunction } from '$app/forms';
+	import Alert from '#lib/components/Alert.svelte';
+	import FormField from '#lib/components/FormField.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 
 	type Suggestion = { name: string; startDate: string; endDate: string; maxTeamSize: number };
 	type Props = {

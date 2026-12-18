@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Icon from '$lib/components/Icon.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { formatDayMonth } from '$lib/shared/dates';
-	import { formatSteps } from '$lib/shared/steps';
+	import Icon from '#lib/components/Icon.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { formatDayMonth } from '#lib/shared/dates.ts';
+	import { formatSteps } from '#lib/shared/steps.ts';
 
 	let { data } = $props();
 </script>

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Leaderboard from '$lib/components/Leaderboard.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { formatLongDate } from '$lib/shared/dates';
+	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { formatLongDate } from '#lib/shared/dates.ts';
 
 	let { data } = $props();
 	let { challenge } = $derived(data);

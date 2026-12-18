@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Alert from '$lib/components/Alert.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import StepGrid from '$lib/components/step-grid/StepGrid.svelte';
+	import Alert from '#lib/components/Alert.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import StepGrid from '#lib/components/step-grid/StepGrid.svelte';
 
 	let { data } = $props();
 	let isWelcome = $derived(page.url.searchParams.has('welkom'));

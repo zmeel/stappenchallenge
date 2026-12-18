@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Icon from '$lib/components/Icon.svelte';
-	import { formatLongDate, type IsoDate } from '$lib/shared/dates';
-	import { formatSteps } from '$lib/shared/steps';
+	import Icon from '#lib/components/Icon.svelte';
+	import { formatLongDate, type IsoDate } from '#lib/shared/dates.ts';
+	import { formatSteps } from '#lib/shared/steps.ts';
 
 	type Props = {
 		total: number;

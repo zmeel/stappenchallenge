@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { navigationTarget, type CalendarWeek } from '$lib/shared/calendar';
-	import { WEEKDAY_LABELS, type IsoDate } from '$lib/shared/dates';
-	import { formatSteps } from '$lib/shared/steps';
+	import { navigationTarget, type CalendarWeek } from '#lib/shared/calendar.ts';
+	import { WEEKDAY_LABELS, type IsoDate } from '#lib/shared/dates.ts';
+	import { formatSteps } from '#lib/shared/steps.ts';
 	import StepCell from './StepCell.svelte';
 	import StepSummary from './StepSummary.svelte';
 	import { StepGridState } from './StepGridState.svelte';

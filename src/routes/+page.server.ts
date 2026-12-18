@@ -1,8 +1,8 @@
-import { requireUser } from '$lib/server/auth/guards';
-import { getActiveChallenge } from '$lib/server/services/challenges';
-import { rankParticipants, rankTeams } from '$lib/server/services/leaderboard';
-import { getStepsByDate } from '$lib/server/services/steps';
-import { datesBetween, todayIso } from '$lib/shared/dates';
+import { requireUser } from '#lib/server/auth/guards.ts';
+import { getActiveChallenge } from '#lib/server/services/challenges.ts';
+import { rankParticipants, rankTeams } from '#lib/server/services/leaderboard.ts';
+import { getStepsByDate } from '#lib/server/services/steps.ts';
+import { datesBetween, todayIso } from '#lib/shared/dates.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {

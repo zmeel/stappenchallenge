@@ -1,15 +1,15 @@
 import { error, fail } from '@sveltejs/kit';
-import { requireUser } from '$lib/server/auth/guards';
-import type { Challenge } from '$lib/server/db/schema';
-import { getChallenge, isActiveChallenge } from '$lib/server/services/challenges';
+import { requireUser } from '#lib/server/auth/guards.ts';
+import type { Challenge } from '#lib/server/db/schema.ts';
+import { getChallenge, isActiveChallenge } from '#lib/server/services/challenges.ts';
 import {
 	rankParticipants,
 	rankTeams,
 	recentChallengeDates,
 	stepsOfMembers
-} from '$lib/server/services/leaderboard';
-import { getTeam, renameTeam } from '$lib/server/services/teams';
-import { fieldErrors, formToObject, teamNameSchema } from '$lib/server/validation';
+} from '#lib/server/services/leaderboard.ts';
+import { getTeam, renameTeam } from '#lib/server/services/teams.ts';
+import { fieldErrors, formToObject, teamNameSchema } from '#lib/server/validation.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals, params }) => {

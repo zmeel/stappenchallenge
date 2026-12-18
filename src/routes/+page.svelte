@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Icon from '$lib/components/Icon.svelte';
-	import StatCard from '$lib/components/StatCard.svelte';
-	import TeamStandings from '$lib/components/TeamStandings.svelte';
-	import { formatDayMonth } from '$lib/shared/dates';
-	import { formatSteps } from '$lib/shared/steps';
+	import Icon from '#lib/components/Icon.svelte';
+	import StatCard from '#lib/components/StatCard.svelte';
+	import TeamStandings from '#lib/components/TeamStandings.svelte';
+	import { formatDayMonth } from '#lib/shared/dates.ts';
+	import { formatSteps } from '#lib/shared/steps.ts';
 
 	let { data } = $props();
 	let user = $derived(data.user!);

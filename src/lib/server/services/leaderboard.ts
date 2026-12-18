@@ -1,5 +1,5 @@
 import { and, asc, between, desc, eq, inArray, sql } from 'drizzle-orm';
-import { addDays, datesBetween, todayIso, type IsoDate } from '$lib/shared/dates';
+import { addDays, datesBetween, todayIso, type IsoDate } from '#lib/shared/dates.ts';
 import { db } from '../db';
 import { stepEntries, teamMembers, teams, users, type Challenge } from '../db/schema';
 

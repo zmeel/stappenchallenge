@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { requireUser } from '$lib/server/auth/guards';
-import { getActiveChallenge } from '$lib/server/services/challenges';
-import { joinTeam, listTeamsWithMembers } from '$lib/server/services/teams';
+import { requireUser } from '#lib/server/auth/guards.ts';
+import { getActiveChallenge } from '#lib/server/services/challenges.ts';
+import { joinTeam, listTeamsWithMembers } from '#lib/server/services/teams.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {

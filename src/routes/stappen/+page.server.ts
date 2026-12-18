@@ -1,9 +1,9 @@
-import { requireTeamMember } from '$lib/server/auth/guards';
-import { getActiveChallenge } from '$lib/server/services/challenges';
-import { getStepsByDate } from '$lib/server/services/steps';
-import { getTeam } from '$lib/server/services/teams';
-import { buildCalendar } from '$lib/shared/calendar';
-import { todayIso } from '$lib/shared/dates';
+import { requireTeamMember } from '#lib/server/auth/guards.ts';
+import { getActiveChallenge } from '#lib/server/services/challenges.ts';
+import { getStepsByDate } from '#lib/server/services/steps.ts';
+import { getTeam } from '#lib/server/services/teams.ts';
+import { buildCalendar } from '#lib/shared/calendar.ts';
+import { todayIso } from '#lib/shared/dates.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {

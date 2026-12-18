@@ -1,8 +1,8 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { createSession, setSessionCookie } from '$lib/server/auth/session';
-import { clientAddressOf, recordLoginAttempt } from '$lib/server/services/loginLog';
-import { authenticate } from '$lib/server/services/users';
-import { errorFor, fieldErrors, formToObject, loginSchema } from '$lib/server/validation';
+import { createSession, setSessionCookie } from '#lib/server/auth/session.ts';
+import { clientAddressOf, recordLoginAttempt } from '#lib/server/services/loginLog.ts';
+import { authenticate } from '#lib/server/services/users.ts';
+import { errorFor, fieldErrors, formToObject, loginSchema } from '#lib/server/validation.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ locals }) => {

@@ -5,7 +5,10 @@ specificatie staat in [SPEC.md](SPEC.md): lees die eerst.
 
 ## Stack
 
-- **SvelteKit 2** (Svelte 5 runes) + **TypeScript**, `adapter-node`
+- **SvelteKit 3** (Svelte 5 runes) + **TypeScript 6**, `adapter-node`, Vite 8
+  - De SvelteKit-configuratie staat in `vite.config.ts` (er is geen `svelte.config.js` meer).
+  - Importeer uit `src/lib` via `#lib/...` mét extensie (`#lib/server/csrf.ts`); `$lib` bestaat niet meer.
+  - `ORIGIN` in `.env` blijft het publieke adres; adapter-node leest het bij het starten.
 - **SQLite** via `better-sqlite3` + **Drizzle ORM** (migraties in `drizzle/`)
 - **Tailwind CSS 4** voor styling, design tokens in `src/app.css`
 - **Zod** voor validatie, **@node-rs/argon2** voor wachtwoorden

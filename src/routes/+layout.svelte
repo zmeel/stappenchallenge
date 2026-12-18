@@ -1,9 +1,9 @@
 <script lang="ts">
 	import '../app.css';
 	import { page } from '$app/state';
-	import Icon from '$lib/components/Icon.svelte';
-	import Logo from '$lib/components/Logo.svelte';
-	import { isActive, navItemsFor } from '$lib/components/navigation';
+	import Icon from '#lib/components/Icon.svelte';
+	import Logo from '#lib/components/Logo.svelte';
+	import { isActive, navItemsFor } from '#lib/components/navigation.ts';
 
 	let { data, children } = $props();
 	let navItems = $derived(data.user ? navItemsFor(data.user) : []);

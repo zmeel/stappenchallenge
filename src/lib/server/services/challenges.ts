@@ -1,6 +1,6 @@
 import { and, desc, eq, gte, lte, ne } from 'drizzle-orm';
-import { addDays, formatDayMonth, todayIso, type IsoDate } from '$lib/shared/dates';
-import { failure, success, type Result } from '$lib/shared/result';
+import { addDays, formatDayMonth, todayIso, type IsoDate } from '#lib/shared/dates.ts';
+import { failure, success, type Result } from '#lib/shared/result.ts';
 import { db } from '../db';
 import { challenges, type Challenge } from '../db/schema';
 

@@ -1,6 +1,6 @@
-import type { Challenge } from '$lib/server/db/schema';
-import { listArchivedChallenges } from '$lib/server/services/challenges';
-import { rankParticipants, rankTeams } from '$lib/server/services/leaderboard';
+import type { Challenge } from '#lib/server/db/schema.ts';
+import { listArchivedChallenges } from '#lib/server/services/challenges.ts';
+import { rankParticipants, rankTeams } from '#lib/server/services/leaderboard.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => ({

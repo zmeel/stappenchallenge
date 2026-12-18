@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Alert from '$lib/components/Alert.svelte';
-	import FormField from '$lib/components/FormField.svelte';
+	import Alert from '#lib/components/Alert.svelte';
+	import FormField from '#lib/components/FormField.svelte';
 
 	type Props = { inviteCode: string; registrationUrl: string; saved: boolean; error?: string };
 	let { inviteCode, registrationUrl, saved, error }: Props = $props();

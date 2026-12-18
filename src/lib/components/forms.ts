@@ -1,4 +1,4 @@
-import type { SubmitFunction } from '@sveltejs/kit';
+import type { SubmitFunction } from '$app/forms';
 
 /** use:enhance helper that reports whether a form is being submitted. */
 export function trackSubmitting(setBusy: (busy: boolean) => void, reset = true): SubmitFunction {

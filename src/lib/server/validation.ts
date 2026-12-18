@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { isIsoDate } from '$lib/shared/dates';
-import { MAX_STEPS_PER_DAY } from '$lib/shared/steps';
+import { isIsoDate } from '#lib/shared/dates.ts';
+import { MAX_STEPS_PER_DAY } from '#lib/shared/steps.ts';
 
 const isoDate = z.string().refine(isIsoDate, 'Ongeldige datum');
 const password = z.string().min(8, 'Je wachtwoord moet minstens 8 tekens hebben').max(200);
