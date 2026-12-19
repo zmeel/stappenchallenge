@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { addDays, todayIso } from '#lib/shared/dates.ts';
 import { resetDatabase } from '../test-helpers';
 import {
@@ -9,6 +9,7 @@ import {
 } from './challenges';
 import { rankParticipants, rankTeams, recentChallengeDates } from './leaderboard';
 import { getInviteCode } from './settings';
+import { createSession, validateSession } from '../auth/session';
 import { getStepsByDate, saveSteps } from './steps';
 import {
 	assignUserToTeam,
@@ -18,7 +19,13 @@ import {
 	joinTeam,
 	renameTeam
 } from './teams';
-import { authenticate, listUsersWithTeam, registerUser } from './users';
+import {
+	authenticate,
+	changePassword,
+	listUsersWithTeam,
+	registerUser,
+	type Registration
+} from './users';
 
 const today = todayIso();
 
@@ -30,14 +37,17 @@ function configureActiveChallenge(
 	if (!result.ok) throw new Error(result.error);
 }
 
+// Matches STAP_ADMIN_SETUP_CODE in vite.config.ts.
+const ADMIN_SETUP_CODE = 'test-beheerderscode';
+
+function registration(name: string, codes: Partial<Registration> = {}): Registration {
+	const email = `${name}@test.nl`;
+	return { name, email, password: 'geheim123', inviteCode: '', adminSetupCode: '', ...codes };
+}
+
 async function register(name: string) {
-	const inviteCode = getInviteCode();
-	const result = await registerUser({
-		name,
-		email: `${name}@test.nl`,
-		password: 'geheim123',
-		inviteCode
-	});
+	const codes = { inviteCode: getInviteCode(), adminSetupCode: ADMIN_SETUP_CODE };
+	const result = await registerUser(registration(name, codes));
 	if (!result.ok) throw new Error(result.error);
 	return result.value;
 }
@@ -57,13 +67,35 @@ describe('users', () => {
 		expect(first.isAdmin).toBe(true);
 		const second = await register('bram');
 		expect(second.isAdmin).toBe(false);
-		const rejected = await registerUser({
-			name: 'cor',
-			email: 'cor@test.nl',
-			password: 'geheim123',
-			inviteCode: 'fout'
-		});
+		const rejected = await registerUser(registration('cor', { inviteCode: 'fout' }));
 		expect(rejected.ok).toBe(false);
+	});
+
+	it('requires the admin setup code for the first user', async () => {
+		const withoutCode = await registerUser(registration('anna'));
+		expect(withoutCode).toEqual({ ok: false, error: 'De beheerderscode klopt niet' });
+		const wrongCode = await registerUser(registration('anna', { adminSetupCode: 'fout-fout' }));
+		expect(wrongCode.ok).toBe(false);
+		const withCode = await registerUser(registration('anna', { adminSetupCode: ADMIN_SETUP_CODE }));
+		expect(withCode.ok && withCode.value.isAdmin).toBe(true);
+	});
+
+	it('refuses the first user while no admin setup code is configured', async () => {
+		vi.stubEnv('STAP_ADMIN_SETUP_CODE', '');
+		const result = await registerUser(registration('anna', { adminSetupCode: '' }));
+		vi.unstubAllEnvs();
+		expect(result.ok).toBe(false);
+		if (!result.ok) expect(result.error).toContain('STAP_ADMIN_SETUP_CODE');
+	});
+
+	it('logs out every session when the password changes', async () => {
+		const anna = await register('anna');
+		const { token } = createSession(anna.id);
+		expect((await changePassword(anna.id, 'verkeerd', 'nieuwgeheim')).ok).toBe(false);
+		expect(validateSession(token)).not.toBeNull();
+		expect((await changePassword(anna.id, 'geheim123', 'nieuwgeheim')).ok).toBe(true);
+		expect(validateSession(token)).toBeNull();
+		expect(await authenticate('anna@test.nl', 'nieuwgeheim')).not.toBeNull();
 	});
 
 	it('authenticates with case-insensitive email', async () => {

@@ -17,10 +17,15 @@
 		class="space-y-5"
 		use:enhance={trackSubmitting((busy) => (submitting = busy), false)}
 	>
-		{#if data.isFirstUser}
+		{#if data.isFirstUser && data.adminSetupConfigured}
 			<Alert tone="info">
-				Je bent de eerste gebruiker. Je account wordt automatisch <strong>beheerder</strong>, zodat
-				je de challenge kunt inrichten.
+				Je bent de eerste gebruiker. Je account wordt <strong>beheerder</strong>, zodat je de
+				challenge kunt inrichten. Vul de beheerderscode uit <code>.env</code> in.
+			</Alert>
+		{:else if data.isFirstUser}
+			<Alert tone="error">
+				Stap is nog niet ingericht. Zet <code>STAP_ADMIN_SETUP_CODE</code> (minstens 8 tekens) in
+				<code>.env</code> en herstart de server.
 			</Alert>
 		{/if}
 		{#if form?.errors?.form}
@@ -54,7 +59,17 @@
 			error={form?.errors?.password}
 			hint="Minstens 8 tekens."
 		/>
-		{#if !data.isFirstUser}
+		{#if data.isFirstUser}
+			<FormField
+				label="Beheerderscode"
+				name="adminSetupCode"
+				type="password"
+				autocomplete="off"
+				required
+				error={form?.errors?.adminSetupCode}
+				hint="De waarde van STAP_ADMIN_SETUP_CODE in .env."
+			/>
+		{:else}
 			<FormField
 				label="Uitnodigingscode"
 				name="inviteCode"

@@ -11,8 +11,10 @@ registreren hun dagelijkse stappen; iedereen kan alle scores zien.
 | **Deelnemer** | Per challenge aansluiten bij een team (eenmalig), teamnaam wijzigen van het eigen team, eigen stappen invoeren, alle scores en teams bekijken.                                                              |
 | **Admin**     | Alles wat een deelnemer mag, plus: challenges beheren en starten, teams aanmaken/verwijderen, deelnemers van team wisselen of uit een team halen, wachtwoorden resetten, admin-rechten toekennen/intrekken. |
 
-- De **eerste gebruiker** die zich registreert wordt automatisch admin en heeft
-  geen uitnodigingscode nodig.
+- De **eerste gebruiker** die zich registreert wordt automatisch admin. In plaats van de
+  uitnodigingscode vult die de **beheerderscode** in: de waarde van `STAP_ADMIN_SETUP_CODE`
+  (minstens 8 tekens) uit `.env`. Zonder die instelling kan niemand het eerste account
+  aanmaken, zodat een vreemde een nieuwe installatie niet als eerste kan overnemen.
 - Een admin kan zichzelf geen admin-rechten afnemen (er blijft altijd minstens één admin).
 
 ## 2. Challenges (alleen admin)
@@ -46,7 +48,7 @@ eerdere challenges staan in het **archief** en zijn alleen nog te bekijken.
 
 | Instelling       | Type              | Standaard               | Toelichting                                                                                   |
 | ---------------- | ----------------- | ----------------------- | --------------------------------------------------------------------------------------------- |
-| Uitnodigingscode | tekst 4–40 tekens | willekeurig gegenereerd | Vereist bij registratie (hoofdletterongevoelig). Geldt voor de hele site, niet per challenge. |
+| Uitnodigingscode | tekst 8–40 tekens | willekeurig gegenereerd | Vereist bij registratie (hoofdletterongevoelig). Geldt voor de hele site, niet per challenge. |
 
 ## 3. Teams
 
@@ -115,7 +117,15 @@ dagen achteraf invullen.
   Verstuurd zonder te wachten (time-out 5 s); een fout komt alleen in het log.
 - Wachtwoord vergeten: de admin reset het en krijgt eenmalig een tijdelijk
   wachtwoord te zien (geen e-mailserver nodig op de NAS).
-- Gebruiker kan eigen wachtwoord wijzigen.
+- Gebruiker kan eigen wachtwoord wijzigen. Daarna zijn alle andere sessies van die
+  gebruiker beëindigd; het huidige apparaat blijft ingelogd.
+- **Te veel pogingen**: na 5 mislukte inlogpogingen voor een e-mailadres, of 20 vanaf één
+  adres, binnen 15 minuten volgt de melding _Te veel pogingen. Probeer het over 15 minuten
+  opnieuw._ (HTTP 429), ook bij het juiste wachtwoord. Een geslaagde inlog wist de teller
+  van het e-mailadres. Registreren: maximaal 10 geweigerde pogingen (zoals een verkeerde
+  code) per adres per 15 minuten. De tellers staan in het geheugen; een herstart wist ze.
+- Bij een onbekend e-mailadres controleert de server toch een wachtwoord-hash, zodat de
+  reactietijd niet verraadt welke adressen een account hebben.
 
 ## 7. Niet-functionele eisen
 
@@ -124,7 +134,11 @@ dagen achteraf invullen.
   zichtbare focus, labels op alle invoervelden.
 - **Mobile-first**: aanraakdoelen ≥ 44 px, numeriek toetsenbord bij stappeninvoer.
 - **Beveiliging**: wachtwoorden met Argon2id, sessietokens gehasht opgeslagen,
-  autorisatie altijd server-side gecontroleerd, alle invoer gevalideerd met Zod.
+  autorisatie altijd server-side gecontroleerd (elke admin-`load` en -action roept
+  `requireAdmin` aan, en `hooks.server.ts` weigert `/admin` voor niet-admins, ook
+  `__data.json`), alle invoer gevalideerd met Zod. Headers: Content-Security-Policy
+  (alleen eigen scripts met nonce, `frame-ancestors 'none'`), `X-Content-Type-Options:
+nosniff`, `X-Frame-Options: DENY` en `Referrer-Policy: same-origin`.
 - **Hosting**: Docker-container op een NAS; SQLite-database op een volume.
 
 ## 8. Datamodel
