@@ -16,7 +16,8 @@ export default defineConfig({
 		env: {
 			DATABASE_PATH: './data/e2e.db',
 			PORT: String(PORT),
-			ORIGIN: `http://localhost:${PORT}`
+			ORIGIN: `http://localhost:${PORT}`,
+			STAP_ADMIN_SETUP_CODE: 'e2e-beheerderscode'
 		},
 		reuseExistingServer: false,
 		timeout: 120_000

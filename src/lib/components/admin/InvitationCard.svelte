@@ -52,7 +52,7 @@
 				required
 				value={inviteCode}
 				{error}
-				hint="Minstens 4 tekens. Hoofdletters maken niet uit."
+				hint="Minstens 8 tekens. Hoofdletters maken niet uit."
 			/>
 			<button class="btn-secondary justify-self-start">Code opslaan</button>
 		</form>

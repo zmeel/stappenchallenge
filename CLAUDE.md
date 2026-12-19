@@ -62,7 +62,10 @@ src/
 3. **Businesslogica hoort in `src/lib/server/services/`**, niet in routes of
    componenten. Routes doen: input valideren → service aanroepen → resultaat teruggeven.
 4. **Autorisatie altijd server-side** met de guards uit `src/lib/server/auth/guards.ts`
-   (`requireUser`, `requireAdmin`). Vertrouw nooit op verborgen knoppen.
+   (`requireUser`, `requireAdmin`). Vertrouw nooit op verborgen knoppen. Elke `load` én
+   elke action onder `/admin` roept zelf `requireAdmin(locals)` aan: een guard in
+   `+layout.server.ts` beschermt de `__data.json` van een pagina niet. `hooks.server.ts`
+   weigert `/admin` daarnaast centraal als vangnet.
 5. **Alle invoer valideren met Zod** (`src/lib/server/validation.ts`).
 6. **Datums zijn strings `YYYY-MM-DD`** in tijdzone Europe/Amsterdam; gebruik de
    helpers in `src/lib/shared/dates.ts`, nooit losse `new Date()`-rekenkunde.

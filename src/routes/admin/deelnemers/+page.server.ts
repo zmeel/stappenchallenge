@@ -5,7 +5,8 @@ import { assignUserToTeam, listTeamsWithMemberCount } from '#lib/server/services
 import { listUsersWithTeam, resetPassword, setAdminRole } from '#lib/server/services/users.ts';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = () => {
+export const load: PageServerLoad = ({ locals }) => {
+	requireAdmin(locals);
 	const challenge = getActiveChallenge();
 	return {
 		challengeName: challenge.name,

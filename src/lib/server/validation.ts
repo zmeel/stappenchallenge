@@ -9,7 +9,8 @@ export const registerSchema = z.object({
 	name: z.string().trim().min(2, 'Vul je naam in (minstens 2 tekens)').max(60, 'Naam is te lang'),
 	email: z.email('Vul een geldig e-mailadres in').trim(),
 	password,
-	inviteCode: z.string().trim().max(40).default('')
+	inviteCode: z.string().trim().max(40).default(''),
+	adminSetupCode: z.string().trim().max(200).default('')
 });
 
 export const loginSchema = z.object({
@@ -47,7 +48,7 @@ export const challengeSettingsSchema = z
 	.refine(endNotBeforeStart.check, endNotBeforeStart.issue);
 
 export const inviteCodeSchema = z.object({
-	inviteCode: z.string().trim().min(4, 'Minstens 4 tekens').max(40, 'Maximaal 40 tekens')
+	inviteCode: z.string().trim().min(8, 'Minstens 8 tekens').max(40, 'Maximaal 40 tekens')
 });
 
 export const stepChangesSchema = z.object({

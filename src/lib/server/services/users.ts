@@ -4,21 +4,26 @@ import { generateTemporaryPassword, hashPassword, verifyPassword } from '../auth
 import { invalidateAllSessionsOf } from '../auth/session';
 import { db } from '../db';
 import { teamMembers, teams, users, type User } from '../db/schema';
-import { inviteCodeMatches } from './settings';
+import { adminSetupCode, adminSetupCodeMatches, inviteCodeMatches } from './settings';
 
-export type Registration = { name: string; email: string; password: string; inviteCode: string };
+export type Registration = {
+	name: string;
+	email: string;
+	password: string;
+	inviteCode: string;
+	adminSetupCode: string;
+};
 
 export function isFirstUser(): boolean {
 	const row = db.select({ total: count() }).from(users).get();
 	return (row?.total ?? 0) === 0;
 }
 
-/** The very first account becomes admin and needs no invite code. */
+/** The very first account becomes admin: it needs the admin setup code instead of the invite code. */
 export async function registerUser(input: Registration): Promise<Result<User>> {
 	const firstUser = isFirstUser();
-	if (!firstUser && !inviteCodeMatches(input.inviteCode)) {
-		return failure('De uitnodigingscode klopt niet');
-	}
+	const codeError = firstUser ? adminSetupCodeError(input) : inviteCodeError(input);
+	if (codeError) return failure(codeError);
 	const email = normalizeEmail(input.email);
 	if (findUserByEmail(email)) return failure('Er bestaat al een account met dit e-mailadres');
 	const passwordHash = await hashPassword(input.password);
@@ -30,10 +35,32 @@ export async function registerUser(input: Registration): Promise<Result<User>> {
 	return success(user);
 }
 
+function adminSetupCodeError(input: Registration): string | null {
+	if (adminSetupCode() === null) {
+		return 'Stap is nog niet ingericht: zet STAP_ADMIN_SETUP_CODE (minstens 8 tekens) in .env en herstart de server';
+	}
+	return adminSetupCodeMatches(input.adminSetupCode) ? null : 'De beheerderscode klopt niet';
+}
+
+function inviteCodeError(input: Registration): string | null {
+	return inviteCodeMatches(input.inviteCode) ? null : 'De uitnodigingscode klopt niet';
+}
+
 export async function authenticate(email: string, password: string): Promise<User | null> {
 	const user = findUserByEmail(normalizeEmail(email));
-	if (!user) return null;
+	if (!user) {
+		// Hash anyway, so the response time doesn't reveal which addresses have an account.
+		await verifyPassword(await dummyPasswordHash(), password);
+		return null;
+	}
 	return (await verifyPassword(user.passwordHash, password)) ? user : null;
+}
+
+let dummyHash: Promise<string> | undefined;
+
+function dummyPasswordHash(): Promise<string> {
+	dummyHash ??= hashPassword(generateTemporaryPassword());
+	return dummyHash;
 }
 
 export async function changePassword(
@@ -46,6 +73,8 @@ export async function changePassword(
 		return failure('Je huidige wachtwoord klopt niet');
 	}
 	await storePassword(userId, newPassword);
+	// Someone who knew the old password must not stay logged in elsewhere.
+	invalidateAllSessionsOf(userId);
 	return success();
 }
 

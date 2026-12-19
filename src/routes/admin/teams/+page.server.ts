@@ -6,7 +6,8 @@ import type { Actions, PageServerLoad } from './$types';
 
 const MAX_TEAMS_PER_REQUEST = 20;
 
-export const load: PageServerLoad = () => {
+export const load: PageServerLoad = ({ locals }) => {
+	requireAdmin(locals);
 	const challenge = getActiveChallenge();
 	return {
 		challengeName: challenge.name,

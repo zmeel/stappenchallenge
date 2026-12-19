@@ -19,7 +19,9 @@ Werkt op elke NAS met Docker / Container Manager (Synology, QNAP, Unraid, …).
 
    Vul in `.env` bij `ORIGIN` het adres in waarmee je Stap opent en bij `STAP_PORT`
    de poort waar je reverse proxy naartoe stuurt (zie [Reverse proxy](#reverse-proxy-https)).
-   `.env` staat niet in Git, dus je adres komt niet op GitHub.
+   `.env` staat niet in Git, dus je adres komt niet op GitHub. Vul bij een nieuwe
+   installatie ook `STAP_ADMIN_SETUP_CODE` in (minstens 8 tekens): die code heb je
+   straks nodig om het beheerdersaccount aan te maken.
 
 3. Maak eenmalig het netwerk naar Notities (zie
    [Inlogpogingen in Notities](#inlogpogingen-in-notities)) en start de container:
@@ -32,7 +34,9 @@ Werkt op elke NAS met Docker / Container Manager (Synology, QNAP, Unraid, …).
    Op een Synology kun je ook in **Container Manager → Project → Maken** de map
    kiezen; de `docker-compose.yml` wordt dan automatisch gebruikt.
 
-4. Open Stap in je browser en **registreer je als eerste**: dat account wordt beheerder.
+4. Open Stap in je browser en **registreer je als eerste** met de beheerderscode uit
+   `.env`: dat account wordt beheerder. Daarna mag de code uit `.env`; bestaande
+   installaties met al een beheerder hebben hem niet nodig.
 5. Ga naar **Beheer**, stel de start- en einddatum en teamgrootte in, maak teams aan
    en deel de uitnodiging (link + code) met de deelnemers.
 

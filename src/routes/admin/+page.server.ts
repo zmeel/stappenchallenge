@@ -18,7 +18,8 @@ import {
 } from '#lib/server/validation.ts';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = ({ url }) => {
+export const load: PageServerLoad = ({ locals, url }) => {
+	requireAdmin(locals);
 	const challenge = getActiveChallenge();
 	return {
 		challenge,
