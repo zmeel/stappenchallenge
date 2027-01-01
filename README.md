@@ -15,7 +15,12 @@ Werkt op elke NAS met Docker / Container Manager (Synology, QNAP, Unraid, …).
 
    ```bash
    cp .env.example .env
+   sudo chmod 600 .env
    ```
+
+   `chmod 600` zorgt dat alleen de eigenaar `.env` kan lezen. Op een Synology geeft de
+   gedeelde map `docker` standaard iedereen leesrechten, en nieuwe bestanden erven dat.
+   `chmod` zet het bestand om naar gewone Linux-rechten, zodat die ACL niet meer geldt.
 
    Vul in `.env` bij `ORIGIN` het adres in waarmee je Stap opent en bij `STAP_PORT`
    de poort waar je reverse proxy naartoe stuurt (zie [Reverse proxy](#reverse-proxy-https)).
@@ -34,10 +39,25 @@ Werkt op elke NAS met Docker / Container Manager (Synology, QNAP, Unraid, …).
    Op een Synology kun je ook in **Container Manager → Project → Maken** de map
    kiezen; de `docker-compose.yml` wordt dan automatisch gebruikt.
 
-4. Open Stap in je browser en **registreer je als eerste** met de beheerderscode uit
+4. Scherm de database af zodra de container de map `data` heeft aangemaakt. De
+   container draait als gebruiker 1000, dus die blijft eigenaar en houdt toegang:
+
+   ```bash
+   sudo chown -R 1000:1000 data && sudo chmod -R go-rwx data
+   ```
+
+   Controleer het op een Synology; de uitvoer moet `It's Linux mode` bevatten:
+
+   ```bash
+   sudo /usr/syno/bin/synoacltool -get data/stap.db
+   ```
+
+   Staan er nog ACL-regels, voer dan de `chmod` van hierboven opnieuw uit.
+
+5. Open Stap in je browser en **registreer je als eerste** met de beheerderscode uit
    `.env`: dat account wordt beheerder. Daarna mag de code uit `.env`; bestaande
    installaties met al een beheerder hebben hem niet nodig.
-5. Ga naar **Beheer**, stel de start- en einddatum en teamgrootte in, maak teams aan
+6. Ga naar **Beheer**, stel de start- en einddatum en teamgrootte in, maak teams aan
    en deel de uitnodiging (link + code) met de deelnemers.
 
 ### Elk jaar een nieuwe challenge
@@ -57,10 +77,14 @@ Databasewijzigingen worden bij het opstarten automatisch doorgevoerd.
 ### Back-up
 
 Alle gegevens staan in `./data/stap.db`. Maak een back-up door de container even
-te stoppen en de map `data` te kopiëren:
+te stoppen en de map `data` te kopiëren. Een kopie in de gedeelde map is anders weer
+voor iedereen leesbaar, daarom volgt er een `chmod`:
 
 ```bash
-docker compose stop && cp -r data data-backup-$(date +%F) && docker compose start
+docker compose stop
+sudo cp -a data data-backup-$(date +%F)
+sudo chmod -R go-rwx data-backup-$(date +%F)
+docker compose start
 ```
 
 ### Reverse proxy (HTTPS)
@@ -100,7 +124,7 @@ de map `data`. Normaal regelt de container dit zelf; lukt dat niet, voer dan in 
 projectmap uit:
 
 ```bash
-sudo chown -R 1000:1000 data && docker compose up -d
+sudo chown -R 1000:1000 data && sudo chmod -R go-rwx data && docker compose up -d
 ```
 
 **`Formulier geweigerd` (of `Cross-site POST form submissions are forbidden`)**: het
